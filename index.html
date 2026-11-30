@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Wifi para Fermín</title>
+<style>
+  :root {
+    --fondo: #10141c; --tarjeta: #1b2230; --borde: #2c3546; --texto: #e8edf5;
+    --suave: #9aa6b8; --acento: #5ee8b5; --acento-osc: #0c3b2c; --error: #ff8a8a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center; padding: 20px 16px 40px;
+  }
+  main { width: 100%; max-width: 440px; }
+  h1 { font-size: 1.5rem; margin: 4px 0 4px; }
+  .sub { color: var(--suave); margin: 0 0 20px; }
+  .tarjeta {
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px;
+    padding: 18px; margin-bottom: 16px;
+  }
+  ol { margin: 0; padding-left: 1.3em; }
+  li { margin: 4px 0; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input {
+    width: 100%; font: inherit; color: var(--texto); background: var(--fondo);
+    border: 1px solid var(--borde); border-radius: 10px; padding: 12px;
+  }
+  input:focus { outline: 2px solid var(--acento); border-color: transparent; }
+  .fila { display: flex; gap: 8px; }
+  .fila input { flex: 1; }
+  button {
+    font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 14px 16px;
+    width: 100%; cursor: pointer; background: var(--acento); color: #06261b;
+  }
+  button.secundario { background: transparent; color: var(--suave); border: 1px solid var(--borde); }
+  button.ver { width: auto; padding: 0 14px; background: var(--borde); color: var(--texto); }
+  button:disabled { opacity: .45; cursor: default; }
+  .estado {
+    border-radius: 12px; padding: 12px 14px; margin-top: 14px; background: var(--fondo);
+    border: 1px solid var(--borde); min-height: 1.5em;
+  }
+  .estado.bien { background: var(--acento-osc); border-color: var(--acento); }
+  .estado.mal { border-color: var(--error); color: var(--error); }
+  .oculto { display: none; }
+  .nota { color: var(--suave); font-size: .9rem; margin-top: 10px; }
+  details { color: var(--suave); }
+  summary { cursor: pointer; color: var(--texto); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wifi para Fermín</h1>
+  <p class="sub">Dale a Fermín tu wifi desde el móvil, por Bluetooth.</p>
+
+  <div class="tarjeta" id="sinSoporte" hidden>
+    <strong>Este navegador no puede usar Bluetooth.</strong>
+    <p class="nota">Abre esta página con <b>Chrome en Android</b>. Comprueba también que la
+      dirección empieza por <b>https://</b>.</p>
+  </div>
+
+  <div class="tarjeta">
+    <ol>
+      <li>En Fermín, deja el dedo sobre la pantalla unos <b>8 segundos</b>, hasta que ponga
+        «Suelta: wifi por Bluetooth». Suelta.</li>
+      <li>Pulsa <b>Buscar a Fermín</b> y elige «Fermin» en la lista.</li>
+      <li>La primera vez, el móvil te pedirá un código: escribe el que sale en la pantalla
+        de Fermín.</li>
+    </ol>
+  </div>
+
+  <div class="tarjeta">
+    <button id="buscar">Buscar a Fermín</button>
+    <div class="estado" id="estado" role="status" aria-live="polite">Sin conectar.</div>
+
+    <form id="formulario" class="oculto" autocomplete="off">
+      <label for="ssid">Nombre del wifi</label>
+      <input id="ssid" maxlength="32" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <label for="clave">Contraseña</label>
+      <div class="fila">
+        <input id="clave" type="password" maxlength="64" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <button type="button" class="ver" id="ver" aria-label="Mostrar la contraseña">Ver</button>
+      </div>
+      <p class="nota">Si el wifi no tiene contraseña, deja el campo vacío. Fermín solo lo
+        guarda si consigue conectarse.</p>
+      <button type="submit" id="enviar">Enviar a Fermín</button>
+      <button type="button" class="secundario" id="olvidar" style="margin-top:10px">
+        Olvidar el wifi del móvil</button>
+    </form>
+  </div>
+
+  <details class="tarjeta">
+    <summary>Si algo falla</summary>
+    <ul>
+      <li>No aparece «Fermin» en la lista: vuelve a dejar el dedo 8 segundos. El Bluetooth
+        se apaga solo a los 3 minutos.</li>
+      <li>El móvil dice que el código es incorrecto, o no te lo pide y falla: en
+        <b>Ajustes &gt; Bluetooth</b> del móvil, borra «Fermin» de los dispositivos
+        vinculados y vuelve a empezar.</li>
+      <li>Fermín admite wifi con WPA2 o WPA3, o sin contraseña.</li>
+      <li>«Olvidar el wifi del móvil» hace que Fermín vuelva a usar el wifi del modo
+        mantenimiento.</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+"use strict";
+/* Protocol: see components/app_wifi_movil/README.md. The password stays in this
+ * page and goes only to Fermín, over an encrypted Bluetooth link. */
+const SERVICIO = "6e8f0001-3c4d-4b8a-9a6e-2f1d5c7b9a01";
+const C_ESTADO = "6e8f0002-3c4d-4b8a-9a6e-2f1d5c7b9a01";
+const C_RED = "6e8f0003-3c4d-4b8a-9a6e-2f1d5c7b9a01";
+const OP = { empezar: 1, anadir: 2, aplicar: 3, olvidar: 4 };
+const TROZO = 18;                 /* fits the smallest Bluetooth packet (20 bytes) */
+const ESPERA_CODIGO_MS = 90000;   /* time to type the pairing code */
+
+const ESTADOS = {
+  0: ["Conectado con Fermín. Escribe tu wifi.", ""],
+  1: ["Fermín está probando el wifi… (hasta 30 segundos)", ""],
+  2: ["¡Listo! Fermín se ha conectado y ha guardado el wifi.", "bien"],
+  3: ["La contraseña no es correcta. Fermín sigue con el wifi de antes.", "mal"],
+  4: ["Fermín no encuentra esa red. Revisa el nombre (mayúsculas incluidas).", "mal"],
+  5: ["Fermín no ha podido conectarse. Prueba otra vez.", "mal"],
+  6: ["Hecho: Fermín vuelve al wifi del modo mantenimiento.", "bien"],
+  7: ["Los datos no han llegado bien. Prueba otra vez.", "mal"],
+  8: ["Fermín está ocupado con lo anterior. Espera un momento.", "mal"],
+};
+
+const $ = (id) => document.getElementById(id);
+const ui = {
+  buscar: $("buscar"), estado: $("estado"), form: $("formulario"), ssid: $("ssid"),
+  clave: $("clave"), ver: $("ver"), enviar: $("enviar"), olvidar: $("olvidar"),
+};
+let dispositivo = null, cRed = null, ocupado = false, olvidarArmado = false;
+
+function mostrar(texto, tipo = "") {
+  ui.estado.textContent = texto;
+  ui.estado.className = "estado" + (tipo ? " " + tipo : "");
+}
+
+function bloquear(si) {
+  ocupado = si;
+  ui.enviar.disabled = si;
+  ui.olvidar.disabled = si;
+}
+
+function alEstado(ev) {
+  const v = ev.target.value.getUint8(0);
+  const [texto, tipo] = ESTADOS[v] || ["Estado desconocido (" + v + ").", "mal"];
+  mostrar(texto, tipo);
+  if (v !== 1) bloquear(false);
+  if (v === 2) ui.clave.value = "";
+}
+
+function alDesconectar() {
+  cRed = null;
+  bloquear(false);
+  ui.form.classList.add("oculto");
+  ui.buscar.disabled = false;
+  ui.buscar.textContent = "Buscar a Fermín";
+  if (!ui.estado.classList.contains("bien")) mostrar("Fermín se ha desconectado.");
+}
+
+async function conectar() {
+  ui.buscar.disabled = true;
+  try {
+    if (!dispositivo) {
+      dispositivo = await navigator.bluetooth.requestDevice({ filters: [{ services: [SERVICIO] }] });
+      dispositivo.addEventListener("gattserverdisconnected", alDesconectar);
+    }
+    mostrar("Conectando…");
+    const servidor = await dispositivo.gatt.connect();
+    const servicio = await servidor.getPrimaryService(SERVICIO);
+    const cEstado = await servicio.getCharacteristic(C_ESTADO);
+    cRed = await servicio.getCharacteristic(C_RED);
+    cEstado.addEventListener("characteristicvaluechanged", alEstado);
+    await cEstado.startNotifications();
+    mostrar(ESTADOS[0][0]);
+    ui.form.classList.remove("oculto");
+    ui.buscar.textContent = "Conectado";
+    ui.ssid.focus();
+  } catch (e) {
+    ui.buscar.disabled = false;
+    if (e && e.name === "NotFoundError") {
+      mostrar("No has elegido a Fermín. Si no sale en la lista, vuelve a dejar el dedo 8 segundos.");
+    } else {
+      mostrar("No se pudo conectar con Fermín. Acércate y prueba otra vez. Detalle: " + detalle(e), "mal");
+    }
+  }
+}
+
+function detalle(e) {
+  return e ? (e.name || "Error") + ": " + (e.message || "sin mensaje") : "desconocido";
+}
+
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* The first protected write makes Android ask for the pairing code; retry
+ * while the person types it. */
+async function escribirPrimera(bytes) {
+  const limite = Date.now() + ESPERA_CODIGO_MS;
+  for (let intento = 0; ; intento++) {
+    try {
+      await cRed.writeValueWithResponse(bytes);
+      return;
+    } catch (e) {
+      if (Date.now() > limite || !dispositivo || !dispositivo.gatt.connected) throw e;
+      if (intento === 0) mostrar("Escribe en el móvil el código que sale en la pantalla de Fermín.");
+      await espera(2500);
+    }
+  }
+}
+
+function validar(ssidBytes, clave) {
+  if (ssidBytes.length < 1) return "Escribe el nombre del wifi.";
+  if (ssidBytes.length > 32) return "El nombre del wifi es demasiado largo (máximo 32).";
+  if (clave.length === 0) return "";
+  if (!/^[\x20-\x7e]*$/.test(clave)) return "La contraseña tiene caracteres que el wifi no admite.";
+  if (clave.length < 8) return "La contraseña tiene que tener al menos 8 caracteres.";
+  if (clave.length === 64 && !/^[0-9a-fA-F]{64}$/.test(clave))
+    return "Una contraseña de 64 caracteres solo puede llevar 0-9 y A-F.";
+  return "";
+}
+
+async function enviar(ev) {
+  ev.preventDefault();
+  if (ocupado || !cRed) return;
+  const ssid = new TextEncoder().encode(ui.ssid.value);
+  const claveTexto = ui.clave.value;
+  const problema = validar(ssid, claveTexto);
+  if (problema) { mostrar(problema, "mal"); return; }
+  const clave = new TextEncoder().encode(claveTexto);
+  const datos = new Uint8Array(2 + ssid.length + clave.length);
+  datos[0] = ssid.length;
+  datos.set(ssid, 1);
+  datos[1 + ssid.length] = clave.length;
+  datos.set(clave, 2 + ssid.length);
+  bloquear(true);
+  try {
+    await escribirPrimera(Uint8Array.of(OP.empezar));
+    mostrar("Enviando…");
+    for (let i = 0; i < datos.length; i += TROZO) {
+      const trozo = datos.subarray(i, i + TROZO);
+      const msg = new Uint8Array(1 + trozo.length);
+      msg[0] = OP.anadir;
+      msg.set(trozo, 1);
+      await cRed.writeValueWithResponse(msg);
+      msg.fill(0);
+    }
+    await cRed.writeValueWithResponse(Uint8Array.of(OP.aplicar));
+    mostrar(ESTADOS[1][0]);
+  } catch (e) {
+    bloquear(false);
+    mostrar("No se pudo enviar. Si el móvil pidió un código, revisa que fuera el de la pantalla de Fermín.", "mal");
+  } finally {
+    datos.fill(0);
+    clave.fill(0);
+  }
+}
+
+async function olvidar() {
+  if (ocupado || !cRed) return;
+  if (!olvidarArmado) {
+    olvidarArmado = true;
+    ui.olvidar.textContent = "Pulsa otra vez para confirmar";
+    setTimeout(() => { olvidarArmado = false; ui.olvidar.textContent = "Olvidar el wifi del móvil"; }, 5000);
+    return;
+  }
+  olvidarArmado = false;
+  ui.olvidar.textContent = "Olvidar el wifi del móvil";
+  bloquear(true);
+  try {
+    await escribirPrimera(Uint8Array.of(OP.olvidar));
+    mostrar("Borrando…");
+  } catch (e) {
+    bloquear(false);
+    mostrar("No se pudo borrar. Prueba otra vez.", "mal");
+  }
+}
+
+ui.ver.addEventListener("click", () => {
+  const ver = ui.clave.type === "password";
+  ui.clave.type = ver ? "text" : "password";
+  ui.ver.textContent = ver ? "Ocultar" : "Ver";
+  ui.ver.setAttribute("aria-label", ver ? "Ocultar la contraseña" : "Mostrar la contraseña");
+});
+ui.form.addEventListener("submit", enviar);
+ui.olvidar.addEventListener("click", olvidar);
+ui.buscar.addEventListener("click", conectar);
+
+function mostrarAviso() {
+  const caja = $("sinSoporte");
+  caja.hidden = false;
+  caja.style.display = "block";
+}
+
+if (self.origin === "null") {
+  /* Served with "Content-Security-Policy: sandbox" (opaque origin): Chrome
+   * refuses Web Bluetooth here. */
+  mostrarAviso();
+  $("sinSoporte").innerHTML = "<strong>El servidor abre esta página encerrada (sandbox) y así Chrome no deja usar Bluetooth.</strong>" +
+    "<p class='nota'>Hay que servirla sin la cabecera «Content-Security-Policy: sandbox».</p>";
+  ui.buscar.disabled = true;
+} else if (!navigator.bluetooth || !window.isSecureContext) {
+  mostrarAviso();
+  ui.buscar.disabled = true;
+}
+</script>
+</body>
+</html>
