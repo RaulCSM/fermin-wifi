@@ -42,6 +42,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 @keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
 .heroe .pie{font-size:13px;color:var(--gris);min-height:18px}
 .heroe .pie.aviso{color:var(--coral)}
+.heroe .datos{font-size:11px;color:var(--gris);opacity:.8}
 .off-ojos .pantalla svg{opacity:.4}
 .heroe3d{display:none;width:100%;height:230px;position:relative;touch-action:pan-y;cursor:grab}
 .heroe3d canvas{display:block;width:100%;height:100%}
@@ -129,8 +130,6 @@ details.avanzado .dentro{padding:0 16px 16px;display:flex;flex-direction:column;
 .seg button.sel{background:#2A2F35;color:var(--texto);font-weight:600}
 .chip.sel{background:var(--mentaOsc);color:var(--menta);box-shadow:inset 0 0 0 1.5px var(--mentaBorde)}
 .nuevo{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--mentaOsc);color:var(--menta)}
-.aviso-placa{margin:0;font-size:13px;line-height:1.4;color:var(--ambar);display:flex;gap:8px;align-items:flex-start}
-.aviso-placa svg{width:16px;height:16px;margin-top:1px}
 /* Simón dice */
 .record{background:var(--hundido);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px}
 .record .num{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -147,8 +146,6 @@ details.avanzado .dentro{padding:0 16px 16px;display:flex;flex-direction:column;
 .item .t{flex:1;display:flex;flex-direction:column;gap:2px}
 .item small{font-size:13px;color:var(--gris)}
 .item .ic{color:var(--gris)}
-.item.pronto{color:var(--gris)}
-.etiq{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--hundido);color:var(--gris)}
 .titulito{font-size:13px;color:var(--gris);margin:8px 4px 0;text-transform:uppercase;letter-spacing:.06em}
 /* Barra de guardar */
 .guardarBarra{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:8;display:none;padding:0 12px 8px}
@@ -285,6 +282,7 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
     <div class="heroe3d" id="heroe3d" aria-label="Fermín en 3D: arrástralo para girarlo"></div>
     <div class="pantalla" id="pantalla"></div>
     <div class="pie" id="heroePie">Pensando…</div>
+    <div class="datos">Placa <span id="version">–</span> · última conexión <span id="ultima">–</span></div>
     <button type="button" class="vista3d" id="vista3d">Ver plano</button>
   </section>
 
@@ -348,7 +346,6 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
         </div>
         <p class="ayuda" id="volNocheResumen"></p>
       </div>
-      <p class="aviso-placa oculto" id="avisoNoche"><svg class="i"><use href="#i-alerta"/></svg><span>La placa todavía no lo usa: llegará con la versión 1.30. Puedes dejarlo preparado.</span></p>
     </section>
     <section class="tarjeta">
       <h2>Carácter</h2>
@@ -413,18 +410,14 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
   <div class="panel" id="p-probar">
     <p class="aviso-linea oculto" id="avisoOff"><svg class="i"><use href="#i-alerta"/></svg><span>Fermín está desconectado; esto funcionará cuando vuelva.</span></p>
     <section class="tarjeta">
-      <div class="fila"><h2>Probar</h2><span class="almomento"><svg class="i"><use href="#i-rayo"/></svg>al momento · no se guarda</span></div>
+      <div class="fila"><h2>Al momento</h2><span class="almomento"><svg class="i"><use href="#i-rayo"/></svg>no se guarda</span></div>
       <div class="campo">
         <button type="button" class="accion" id="probarCara" disabled><svg class="i"><use href="#i-cara"/></svg><span id="probarCaraTxt">Probar cara</span></button>
-        <button type="button" class="accion" id="fotoAhora" disabled><svg class="i"><use href="#i-camara"/></svg>Foto ahora</button>
         <button type="button" class="accion" id="camAbrir" disabled><svg class="i"><use href="#i-ojos"/></svg><span id="camAbrirTxt">Abrir cámara</span></button>
         <p class="ayuda" id="camAyuda">Ves lo que ve Fermín (una imagen cada segundo y medio). Mientras está abierta, Fermín no escucha ni habla y tiene las luces en rojo.</p>
       </div>
-    </section>
-    <section class="tarjeta">
-      <div class="fila"><h2>Dile algo</h2><span class="almomento"><svg class="i"><use href="#i-rayo"/></svg>al momento</span></div>
       <div class="campo">
-        <span class="etiqueta">Frases rápidas <i class="punto" data-k="frases_rapidas"></i></span>
+        <span class="etiqueta">Dile algo · frases rápidas <i class="punto" data-k="frases_rapidas"></i></span>
         <div class="chips" id="frases"></div>
       </div>
       <textarea class="caja" id="ordenTexto" rows="2" maxlength="200" placeholder="Escribe lo que dirá Fermín"></textarea>
@@ -477,20 +470,10 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
       </div>
       <button type="button" class="jugar" id="simonJugar" disabled><svg class="i"><use href="#i-play"/></svg>Jugar</button>
       <p class="ayuda" style="text-align:center;margin-top:-6px" id="simonJugarAyuda">Para salir: mantén la tecla de arriba más de 2 s.</p>
-      <p class="aviso-placa oculto" id="avisoSimon"><svg class="i"><use href="#i-alerta"/></svg><span>Dificultad, sonidos, récords y «Jugar» llegarán con la placa 1.30. Puedes dejarlo preparado.</span></p>
     </section>
     <p class="titulito">Ajustes</p>
     <div class="lista">
       <a class="item" href="https://raulcsm.github.io/fermin-wifi/"><svg class="i ic"><use href="#i-wifi"/></svg><span class="t">Wifi de Fermín<small>Cambiar la red a la que se conecta</small></span><svg class="i ic"><use href="#i-flecha"/></svg></a>
-      <div class="item"><svg class="i ic"><use href="#i-chip"/></svg><span class="t">Versión de la placa<small id="version">–</small></span></div>
-      <div class="item"><svg class="i ic"><use href="#i-reloj"/></svg><span class="t">Última conexión<small id="ultima">–</small></span></div>
-    </div>
-    <p class="titulito">Próximamente</p>
-    <div class="lista">
-      <div class="item pronto"><svg class="i ic"><use href="#i-teclas"/></svg><span class="t">Teclas<small>Qué hace cada tecla: corta, larga y las dos</small></span><span class="etiq">Pronto</span></div>
-      <div class="item pronto"><svg class="i ic"><use href="#i-movil"/></svg><span class="t">Fermín y el móvil<small>Abrir fotos, WhatsApp, música o llamar</small></span><span class="etiq">Pronto</span></div>
-      <div class="item pronto"><svg class="i ic"><use href="#i-perfil"/></svg><span class="t">Perfiles<small>Normal, Noche, Fiesta</small></span><span class="etiq">Pronto</span></div>
-      <div class="item pronto"><svg class="i ic"><use href="#i-fotos"/></svg><span class="t">Galería de fotos</span><span class="etiq">Pronto</span></div>
     </div>
   </div>
 </div>
@@ -789,7 +772,6 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
     $('volNocheResumen').textContent = cur.vol_noche >= cur.volumen
       ? 'Tu volumen normal (' + cur.volumen + ' %) ya es igual o más bajo: de noche no cambiará nada.'
       : 'De ' + h[0] + ' a ' + h[1] + ' Fermín habla y juega al ' + cur.vol_noche + ' %. El resto del día, al ' + cur.volumen + ' %.';
-    $('avisoNoche').classList.toggle('oculto', placaNueva || !cur.vol_noche_activo || !estadoPlaca.placa_version);
   }
   function fechaSimon(t) {
     var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/.exec(t || '');
@@ -825,7 +807,6 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
     if (cur.simon_volumen === 'hora' && !cur.vol_noche_activo) va += ' (Activa «Más bajo de noche» en la pestaña Fermín.)';
     $('simonVolAyuda').textContent = va;
     $('simonJugar').disabled = !enLinea || !placaNueva;
-    $('avisoSimon').classList.toggle('oculto', placaNueva || !estadoPlaca.placa_version);
   }
   function pintarCaras() {
     var cont = $('caras');
@@ -972,7 +953,6 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
   }
   function pintarOrdenes() {
     $('probarCara').disabled = !enLinea;
-    $('fotoAhora').disabled = !enLinea;
     var camOk = versionAlMenos(estadoPlaca.placa_version, VERSION_CAMARA);
     $('camAbrir').disabled = !enLinea || !camOk || (typeof CAM !== 'undefined' && CAM.abierta);
     $('camAbrirTxt').textContent = camOk || !estadoPlaca.placa_version ? 'Abrir cámara' : 'Abrir cámara (llega con la placa 1.31)';
@@ -1091,9 +1071,9 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
     return { hoy: hoy === m[1] + '/' + m[2] + '/' + m[3], hora: m[4], fecha: parseInt(m[1], 10) + ' ' + meses[parseInt(m[2], 10) - 1] };
   }
   function pintarPlacaEstado(a) {
-    $('version').textContent = (a.placa_version && a.placa_version !== 'desconocida') ? a.placa_version : 'Sin datos';
+    $('version').textContent = (a.placa_version && a.placa_version !== 'desconocida') ? a.placa_version : 'sin datos';
     var u = leerHora(a.placa_ultima_conexion);
-    $('ultima').textContent = u ? (u.hoy ? 'Hoy, ' : u.fecha + ', ') + u.hora : 'Nunca';
+    $('ultima').textContent = u ? (u.hoy ? 'hoy, ' : u.fecha + ', ') + u.hora : 'nunca';
     var p = $('estado');
     conectadoDesde = '';
     if (a.placa_estado === 'en_linea') { p.className = 'pastilla on'; $('estadoTxt').textContent = 'En línea'; }
@@ -1300,7 +1280,6 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
       .then(function () { pintarOrdenes(); });
   }
   $('probarCara').onclick = function () { mandarOrden({ orden: 'probar_cara', cara: cur.cara_reposo, segundos: 5 }, this, 'Mira a Fermín: «' + cur.cara_reposo + '» 5 segundos.'); };
-  $('fotoAhora').onclick = function () { mandarOrden({ orden: 'foto' }, this, 'Foto en camino: sale 3 segundos en su pantalla.'); };
 
   // ---------- Modo cámara (placa 1.31) ----------
   // La placa sube una imagen cada 1,5 s a n8n; aquí se recoge con /fermin-camara-ver.
@@ -1533,8 +1512,9 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
   // Muñeco 3D con la forma real (sensor, teclas, altavoz, pantalla, cámara) y la cara de caraSVG en su pantalla.
   // «En directo»: si n8n pasa placa_cara / placa_habla / placa_tecla / placa_tecla_t (placa 1.32+), copia a la placa.
   // Sin esos datos, se porta como antes (cara de reposo). Si three.js no carga, se queda la cara plana.
-  var F3 = { on: true, cargando: false, listo: false, vivo: false, caraViva: '', habla: false, teclaT: null, svg: '', apagado: false };
-  try { F3.on = localStorage.getItem('fermin_panel_vista') !== 'plano'; } catch (e) {}
+  var F3 = { on: false, cargando: false, listo: false, vivo: false, caraViva: '', habla: false, teclaT: null, svg: '', apagado: false };
+  // Plano por defecto: el 3D (y su librería, que pesa) solo se carga si se pide
+  try { F3.on = localStorage.getItem('fermin_panel_vista') === '3d'; } catch (e) {}
   var f3 = {};
   function f3dBoton() {
     $('vista3d').textContent = F3.on ? 'Ver plano' : 'Ver en 3D';
@@ -1564,13 +1544,13 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
     if (F3.teclaT !== null && t && t !== F3.teclaT) f3dTecla(a.placa_tecla === 'abajo' ? 1 : a.placa_tecla === 'las_dos' ? 2 : 0);
     F3.teclaT = t;
   }
-  // Tocar la cámara del 3D: primer toque avisa, segundo (en 5 s) hace la foto con la orden de siempre
+  // Tocar la cámara del 3D: primer toque avisa, segundo (en 5 s) abre la cámara en directo
   var fotoAviso = 0;
   function f3dFoto() {
-    var pie = $('heroePie'), b = $('fotoAhora');
-    if (!enLinea || !b || b.disabled) { pie.textContent = 'Fermín no está en línea: ahora no puede hacer fotos'; return; }
-    if (Date.now() - fotoAviso < 5000) { fotoAviso = 0; b.click(); pie.textContent = '¡Foto en camino! Sale 3 segundos en su pantalla'; return; }
-    fotoAviso = Date.now(); pie.textContent = 'Toca otra vez la cámara para hacer una foto';
+    var pie = $('heroePie'), b = $('camAbrir');
+    if (!enLinea || !b || b.disabled) { pie.textContent = 'Fermín no está en línea: ahora no puede abrir la cámara'; return; }
+    if (Date.now() - fotoAviso < 5000) { fotoAviso = 0; b.click(); return; }
+    fotoAviso = Date.now(); pie.textContent = 'Toca otra vez la cámara para ver lo que ve Fermín';
     setTimeout(function () { if (fotoAviso && Date.now() - fotoAviso >= 5000) { fotoAviso = 0; pintarHeroe(false); } }, 5100);
   }
   // ¿Estamos en el horario de noche de las luces?
