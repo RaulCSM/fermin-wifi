@@ -626,7 +626,12 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
   var N8N = /github\.io$/.test(location.hostname) ? 'https://proyecto-1-n8n.kys1r3.easypanel.host' : '';
 
   // ---------- Token ----------
-  var token = new URLSearchParams(location.search).get('token') || '';
+  // La llave llega con ?token= (n8n) o #token= (GitHub: lo de tras «#» no llega a ningún servidor)
+  var token = new URLSearchParams(location.search).get('token') ||
+              new URLSearchParams(location.hash.slice(1)).get('token') || '';
+  if (token && /github\.io$/.test(location.hostname)) {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
   try {
     if (token) localStorage.setItem('fermin_panel_token', token);
     else token = localStorage.getItem('fermin_panel_token') || '';
