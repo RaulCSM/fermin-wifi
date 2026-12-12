@@ -1544,14 +1544,13 @@ body.camAbierta .toast{z-index:13;bottom:calc(16px + env(safe-area-inset-bottom)
     if (F3.teclaT !== null && t && t !== F3.teclaT) f3dTecla(a.placa_tecla === 'abajo' ? 1 : a.placa_tecla === 'las_dos' ? 2 : 0);
     F3.teclaT = t;
   }
-  // Tocar la cámara del 3D: primer toque avisa, segundo (en 5 s) abre la cámara en directo
-  var fotoAviso = 0;
+  // Tocar la cámara del 3D: un solo toque abre la cámara en directo (se cierra con «Cerrar cámara»).
+  // Antes eran dos toques en 5 s, pero en el móvil el segundo toque rápido se perdía (doble toque = zoom).
   function f3dFoto() {
     var pie = $('heroePie'), b = $('camAbrir');
-    if (!enLinea || !b || b.disabled) { pie.textContent = 'Fermín no está en línea: ahora no puede abrir la cámara'; return; }
-    if (Date.now() - fotoAviso < 5000) { fotoAviso = 0; b.click(); return; }
-    fotoAviso = Date.now(); pie.textContent = 'Toca otra vez la cámara para ver lo que ve Fermín';
-    setTimeout(function () { if (fotoAviso && Date.now() - fotoAviso >= 5000) { fotoAviso = 0; pintarHeroe(false); } }, 5100);
+    if (!enLinea) { pie.textContent = 'Fermín no está en línea: ahora no puede abrir la cámara'; return; }
+    if (!b || b.disabled) { pie.textContent = 'La cámara no está disponible ahora mismo'; return; }
+    camAbrir();
   }
   // ¿Estamos en el horario de noche de las luces?
   function f3dNoche() {
