@@ -187,6 +187,9 @@ body.error .app,body.error .pestanas{display:none}
 .tempoOtro label{grid-column:1/-1}
 .tempoOtro input{min-height:48px;padding:0 12px;border-radius:12px;border:1px solid #2A2F35;background:var(--hundido);color:var(--texto);font-size:16px;width:100%;box-sizing:border-box}
 .tempoOtro input:focus{outline:none;border-color:var(--turq)}
+.energia{display:flex;flex-direction:column;gap:16px}
+.energia.oculto{display:none}
+.pastilla.dor{color:#B9A7FF;background:#1C1830}
 .juego-ahora{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:color-mix(in srgb,var(--turq) 14%,transparent);font-size:15px}
 .juego-ahora .salir{border:none;border-radius:10px;padding:8px 12px;background:var(--turq);color:#000;font-weight:600;font-size:14px;cursor:pointer}
 .ultimo{margin:0 0 8px;font-size:14px;color:var(--gris)}
@@ -207,6 +210,7 @@ body.error .app,body.error .pestanas{display:none}
   <symbol id="i-pila" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3M5.5 10v4M9 10v4"/></symbol>
   <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></symbol>
   <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-apagar" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
   <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r=".6"/></symbol>
   <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
@@ -352,6 +356,13 @@ body.error .app,body.error .pestanas{display:none}
       <button type="button" class="accion" id="probarVolumen" disabled><svg class="i"><use href="#i-sonido"/></svg>Probar volumen</button>
       <button type="button" class="accion" id="verFotos" disabled><svg class="i"><use href="#i-fotos"/></svg>Enseñar las fotos ya</button>
       <button type="button" class="accion" id="probarBorde" disabled><svg class="i"><use href="#i-anillo"/></svg>Encender el aro</button>
+      <div class="energia oculto" id="energia">
+        <div class="sep"></div>
+        <button type="button" class="accion" id="dormir" disabled><svg class="i"><use href="#i-luna"/></svg><span id="dormirTxt">Dormir (modo bolsillo)</span></button>
+        <p class="ayuda" id="dormirAyuda">Pantalla apagada y sin escuchar, pero conectada: la despiertas desde aquí. Gasta más batería que apagada.</p>
+        <button type="button" class="accion peligro" id="apagar" disabled><svg class="i"><use href="#i-apagar"/></svg><span id="apagarTxt">Apagar Donna</span></button>
+        <p class="ayuda">Apagada no se puede encender desde el panel: solo con el botón PWR de la placa.</p>
+      </div>
       <div class="sep"></div>
       <button type="button" class="accion peligro" id="reiniciar" disabled><svg class="i"><use href="#i-reintentar"/></svg><span id="reiniciarTxt">Reiniciar Donna</span></button>
       <p class="ayuda" style="margin-top:-8px">Tarda unos 20 segundos en volver.</p>
@@ -483,10 +494,10 @@ body.error .app,body.error .pestanas{display:none}
   });
   function pintarHeroe() {
     var on = !!estado.conectada;
-    var cara = on ? (estado.cara || 'Reposo') : 'Dormida';
+    var cara = on && estado.dormida !== true ? (estado.cara || 'Reposo') : 'Dormida';
     $('pantalla').innerHTML = svgCara(cara, true);
     $('heroe').classList.toggle('off-cara', !on);
-    $('heroePie').textContent = on ? (estado.en_reposo ? 'Enseñando las fotos' : 'Cara: ' + cara) : 'Desconectada';
+    $('heroePie').textContent = on && estado.dormida === true ? 'Dormida: toca «Despertar» para usarla' : on ? (estado.en_reposo ? 'Enseñando las fotos' : 'Cara: ' + cara) : 'Desconectada';
   }
 
   // ---------- Estado ----------
@@ -500,10 +511,10 @@ body.error .app,body.error .pestanas{display:none}
   }
   function pintarEstado() {
     var on = !!estado.conectada;
-    var ocupada = on && !!estado.ocupada;
-    $('estado').className = 'pastilla ' + (ocupada ? 'ocu' : on ? 'on' : 'off');
+    var ocupada = on && !!estado.ocupada, dormida = on && estado.dormida === true;
+    $('estado').className = 'pastilla ' + (dormida ? 'dor' : ocupada ? 'ocu' : on ? 'on' : 'off');
     var cambiando = wifi.fase === 'cambiando';
-    $('estadoTxt').textContent = ocupada ? 'Ocupada' : on ? 'En línea' : (cambiando ? 'Cambiando de wifi' : 'Desconectada');
+    $('estadoTxt').textContent = dormida ? 'Dormida' : ocupada ? 'Ocupada' : on ? 'En línea' : (cambiando ? 'Cambiando de wifi' : 'Desconectada');
     $('version').textContent = estado.version || '–';
     $('versionTxt').textContent = estado.version ? 'Versión ' + estado.version : '–';
     $('wifiTxt').textContent = estado.wifi ? estado.wifi + (estado.senal != null ? ' · señal ' + estado.senal + ' %' : '') : '–';
@@ -523,6 +534,7 @@ body.error .app,body.error .pestanas{display:none}
     $('avisoOff2').classList.toggle('oculto', on);
     $('avisoOcupada').classList.toggle('oculto', !ocupada);
     pintarTempo();
+    pintarEnergia();
     pintarHeroe();
   }
 
@@ -773,6 +785,29 @@ body.error .app,body.error .pestanas{display:none}
       });
     }).catch(function () { wifi.fase = ''; pintarWifi(); pintarEstado(); wifiMsg(''); toast('No se ha podido enviar. Inténtalo otra vez.', 'error'); });
   };
+  // ---------- Dormir / despertar / apagar ----------
+  // Solo aparece cuando la placa ya informa de «dormida» (programa nuevo grabado)
+  function pintarEnergia() {
+    var soporta = typeof estado.dormida === 'boolean', on = !!estado.conectada;
+    $('energia').classList.toggle('oculto', !soporta);
+    $('dormir').disabled = !on; $('apagar').disabled = !on;
+    $('dormirTxt').textContent = estado.dormida ? 'Despertar a Donna' : 'Dormir (modo bolsillo)';
+  }
+  $('dormir').onclick = function () {
+    var desp = !!estado.dormida;
+    orden({ orden: desp ? 'despertar' : 'dormir' }, this, desp ? 'Donna se despierta.' : 'Donna se duerme. La despiertas desde aquí.');
+    setTimeout(refrescar, 2500);
+  };
+  var apagarArmado = null;
+  $('apagar').onclick = function () {
+    if (!apagarArmado) {
+      $('apagarTxt').textContent = 'Toca otra vez para apagar';
+      apagarArmado = setTimeout(function () { apagarArmado = null; $('apagarTxt').textContent = 'Apagar Donna'; }, 4000);
+      return;
+    }
+    clearTimeout(apagarArmado); apagarArmado = null; $('apagarTxt').textContent = 'Apagar Donna';
+    orden({ orden: 'apagar' }, this, 'Donna se apaga. Para encenderla, pulsa el botón PWR de la placa.');
+  };
   var reiniciarArmado = null;
   $('reiniciar').onclick = function () {
     if (!reiniciarArmado) {
@@ -789,6 +824,8 @@ body.error .app,body.error .pestanas{display:none}
     if (DEMO) {
       if (ruta === 'donna-panel-update') Object.assign(DEMO_DATOS.ajustes, datos.ajustes);
       var ahora = function () { return new Date().toISOString(); }, E = DEMO_DATOS.estado;
+      if (datos.orden === 'dormir') E.dormida = true;
+      if (datos.orden === 'despertar') E.dormida = false;
       if (datos.orden === 'temporizador') { E.temporizador_total = datos.segundos; E.temporizador_restante = datos.segundos; E.temporizador_hora = ahora(); }
       if (datos.orden === 'temporizador_cancelar') { E.temporizador_restante = 0; E.temporizador_hora = ahora(); }
       if (ruta === 'donna-panel-orden' && datos.orden === 'buscar_redes') setTimeout(function () { E.redes_hora = ahora(); E.redes = [{ ssid: 'MiFibra-938E', senal: -48, abierta: false }, { ssid: 'Casa de Pepe', senal: -61, abierta: false }, { ssid: 'Un rabo pa ti', senal: -52, abierta: false }, { ssid: 'Bar Manolo <gratis>', senal: -80, abierta: true }, { ssid: 'vodafone4A21', senal: -71, abierta: false }]; }, 2000);
@@ -804,7 +841,7 @@ body.error .app,body.error .pestanas{display:none}
   }
   var DEMO_DATOS = {
     ajustes: { volumen: 70, brillo: 80, aro: 'suave', color_cara: '#62F4EE', color_aro: 'cara', reposo_min: 2, fotos_cada_min: 5, fotos_brillo: 20, bat_pantalla_min: 1, bat_apagar_min: 5 },
-    estado: { conectada: true, cara: 'Reposo', records: { reflejos: 312, simon: 7, parejas: 18 }, juego: '', ultimo_resultado: 'Simón dice: 7 rondas', bateria: 86, cargando: true, version: '10', wifi: 'MiFibra-938E', senal: 72, ultima: new Date().toISOString() }
+    estado: { conectada: true, dormida: false, cara: 'Reposo', records: { reflejos: 312, simon: 7, parejas: 18 }, juego: '', ultimo_resultado: 'Simón dice: 7 rondas', bateria: 86, cargando: true, version: '10', wifi: 'MiFibra-938E', senal: 72, ultima: new Date().toISOString() }
   };
   function leer() {
     if (DEMO) return new Promise(function (ok) { setTimeout(function () { ok(JSON.parse(JSON.stringify(DEMO_DATOS))); }, 500); });
