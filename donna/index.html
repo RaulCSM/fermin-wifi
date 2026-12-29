@@ -152,6 +152,41 @@ body.error .app,body.error .pestanas{display:none}
 .juego span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .juego small{font-size:12px;color:var(--gris);font-weight:400}
 .juego:disabled{opacity:.45;cursor:default}
+.redes{display:flex;flex-direction:column;gap:6px}
+.red{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:none;background:var(--hundido);color:var(--texto);font-size:15px;text-align:left;cursor:pointer;width:100%}
+.red .nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.red.sel{box-shadow:inset 0 0 0 2px var(--turq);color:var(--turq)}
+.red small{font-size:12px;color:var(--gris)}
+.barras{display:flex;align-items:flex-end;gap:2px;height:14px}
+.barras i{width:3px;border-radius:1px;background:#3A4248}
+.barras i.on{background:var(--turq)}
+.red.otra{color:var(--suave)}
+.conectar{display:flex;flex-direction:column;gap:8px}
+.etq{font-size:13px;color:var(--gris)}
+.conectar input{width:100%;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid #2A2F35;background:var(--hundido);color:var(--texto);font-size:16px;box-sizing:border-box}
+.conectar input:focus{outline:none;border-color:var(--turq)}
+.clave{display:flex;gap:6px}
+.clave button{flex:none;min-width:56px;border-radius:12px;border:1px solid #2A2F35;background:transparent;color:var(--suave);font-size:14px;cursor:pointer}
+.accion.llena{background:var(--turq);color:#000;border:none}
+.accion:disabled{opacity:.5;cursor:default}
+.wifiMsg{margin:0;padding:10px 12px;border-radius:12px;background:var(--hundido);font-size:14px;line-height:1.4}
+.wifiMsg.ok{color:var(--turq)}.wifiMsg.mal{color:var(--coral)}
+.otraForma summary{cursor:pointer;color:var(--suave);font-size:14px;min-height:32px}
+.aviso-linea.ocupada{color:var(--ambar)}
+.pastilla.ocu{color:var(--ambar);background:#2A2310}
+.tempo{display:flex;flex-direction:column;gap:12px}
+.tempoReloj{display:flex;align-items:baseline;gap:10px}
+.tempoReloj span{font-size:44px;font-weight:600;color:var(--turq);font-variant-numeric:tabular-nums;line-height:1}
+.tempoReloj small{font-size:14px;color:var(--gris)}
+.tempoBarra{height:6px;border-radius:3px;background:#2A2F35;overflow:hidden}
+.tempoBarra i{display:block;height:100%;background:var(--turq);width:0;transition:width 1s linear}
+.tempoRapidos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.tempoRapidos button{min-height:48px;border-radius:12px;border:none;background:var(--hundido);color:var(--texto);font-size:15px;font-weight:500;cursor:pointer}
+.tempoRapidos button:disabled,.tempoOtro button:disabled{opacity:.45;cursor:default}
+.tempoOtro{display:grid;grid-template-columns:1fr 96px;gap:6px 8px;align-items:end}
+.tempoOtro label{grid-column:1/-1}
+.tempoOtro input{min-height:48px;padding:0 12px;border-radius:12px;border:1px solid #2A2F35;background:var(--hundido);color:var(--texto);font-size:16px;width:100%;box-sizing:border-box}
+.tempoOtro input:focus{outline:none;border-color:var(--turq)}
 .juego-ahora{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:color-mix(in srgb,var(--turq) 14%,transparent);font-size:15px}
 .juego-ahora .salir{border:none;border-radius:10px;padding:8px 12px;background:var(--turq);color:#000;font-weight:600;font-size:14px;cursor:pointer}
 .ultimo{margin:0 0 8px;font-size:14px;color:var(--gris)}
@@ -170,6 +205,9 @@ body.error .app,body.error .pestanas{display:none}
   <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-fotos" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
   <symbol id="i-pila" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3M5.5 10v4M9 10v4"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r=".6"/></symbol>
   <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
   <symbol id="i-servidor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
@@ -288,6 +326,7 @@ body.error .app,body.error .pestanas{display:none}
   <!-- ===== Probar ===== -->
   <div class="panel" id="p-probar">
     <p class="aviso-linea oculto" id="avisoOff2"><svg class="i"><use href="#i-alerta"/></svg><span>Donna está desconectada; esto funcionará cuando vuelva.</span></p>
+    <p class="aviso-linea ocupada oculto" id="avisoOcupada"><svg class="i"><use href="#i-alerta"/></svg><span>Donna está en una conversación: no hará caso a los juegos ni a las pruebas hasta que acabe.</span></p>
     <section class="tarjeta">
       <div class="fila"><h2>Juegos</h2><span class="almomento"><svg class="i"><use href="#i-rayo"/></svg>empieza en Donna</span></div>
       <div class="juego-ahora oculto" id="juegoAhora"><span id="juegoAhoraTxt"></span><button type="button" class="salir" id="salirJuego">Salir del juego</button></div>
@@ -296,7 +335,20 @@ body.error .app,body.error .pestanas{display:none}
       <p class="ayuda">Toca un juego y mira a Donna: se juega en la placa. Si está hablando o boca abajo, no empieza.</p>
     </section>
     <section class="tarjeta">
+      <div class="fila"><h2>Temporizador</h2><span class="almomento"><svg class="i"><use href="#i-reloj"/></svg>suena en Donna</span></div>
+      <div class="tempo oculto" id="tempoActivo">
+        <div class="tempoReloj"><span id="tempoQueda">0:00</span><small id="tempoDe"></small></div>
+        <div class="tempoBarra"><i id="tempoBarra"></i></div>
+        <button type="button" class="accion peligro" id="tempoCancelar"><svg class="i"><use href="#i-x"/></svg>Cancelar temporizador</button>
+      </div>
+      <div id="tempoNuevo">
+        <div class="tempoRapidos" id="tempoRapidos"></div>
+        <div class="tempoOtro"><label class="etq" for="tempoMin">Otro (minutos)</label><input type="number" id="tempoMin" min="1" max="1440" step="1" inputmode="numeric" placeholder="25"><button type="button" class="accion" id="tempoPoner">Poner</button></div>
+      </div>
+    </section>
+    <section class="tarjeta">
       <div class="fila"><h2>Al momento</h2><span class="almomento"><svg class="i"><use href="#i-rayo"/></svg>no se guarda</span></div>
+      <button type="button" class="accion" id="aReposo" disabled><svg class="i"><use href="#i-luna"/></svg>Mandar a reposo ya</button>
       <button type="button" class="accion" id="probarVolumen" disabled><svg class="i"><use href="#i-sonido"/></svg>Probar volumen</button>
       <button type="button" class="accion" id="verFotos" disabled><svg class="i"><use href="#i-fotos"/></svg>Enseñar las fotos ya</button>
       <button type="button" class="accion" id="probarBorde" disabled><svg class="i"><use href="#i-anillo"/></svg>Encender el aro</button>
@@ -313,13 +365,30 @@ body.error .app,body.error .pestanas{display:none}
       <div class="item"><svg class="i ic"><use href="#i-wifi"/></svg><span class="t">Wifi<small id="wifiTxt">–</small></span></div>
       <div class="item"><svg class="i ic"><use href="#i-chip"/></svg><span class="t">Programa de la placa<small id="versionTxt">–</small></span></div>
     </div>
-    <section class="tarjeta">
+    <section class="tarjeta" id="wifiCaja">
       <h2>Cambiar de wifi</h2>
-      <ol class="pasos">
-        <li>Di «Hey Donna, configura la wifi».</li>
-        <li>En el móvil, conéctate a la red <b>Xiaozhi-04ED</b>.</li>
-        <li>Abre <b>192.168.4.1</b> en el navegador y elige la red nueva.</li>
-      </ol>
+      <p class="ayuda">Si Donna no tiene internet (por ejemplo, en casa de un amigo), enciende primero el punto de acceso del móvil: Donna se conecta sola a él.</p>
+      <button type="button" class="accion" id="buscarRedes"><svg class="i"><use href="#i-wifi"/></svg><span id="buscarTxt">Buscar redes</span></button>
+      <div class="redes oculto" id="redes"></div>
+      <div class="conectar oculto" id="conectar">
+        <label class="etq" for="wifiSsid">Red</label>
+        <input type="text" id="wifiSsid" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nombre de la red">
+        <div id="claveFila">
+          <label class="etq" for="wifiClave">Contraseña</label>
+          <div class="clave"><input type="password" id="wifiClave" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="verClave" aria-label="Ver contraseña">Ver</button></div>
+        </div>
+        <button type="button" class="accion llena" id="conectarWifi">Conectar a Donna</button>
+        <p class="ayuda">La contraseña va directa a Donna: el panel no la guarda.</p>
+      </div>
+      <p class="wifiMsg oculto" id="wifiMsg"></p>
+      <details class="otraForma"><summary>No sale la red o Donna no tiene internet</summary>
+        <ol class="pasos">
+          <li>Di «Hey Donna, configura la wifi».</li>
+          <li>En el móvil, conéctate a la red <b>Xiaozhi-04ED</b>.</li>
+          <li>Abre <b>192.168.4.1</b> en el navegador y elige la red nueva.</li>
+        </ol>
+        <p class="ayuda">También sirve para las redes de hotel o aeropuerto que piden aceptar condiciones: ahí sigue con el punto de acceso del móvil.</p>
+      </details>
     </section>
     <p class="titulito">Voz y personalidad</p>
     <div class="lista">
@@ -431,8 +500,10 @@ body.error .app,body.error .pestanas{display:none}
   }
   function pintarEstado() {
     var on = !!estado.conectada;
-    $('estado').className = 'pastilla ' + (on ? 'on' : 'off');
-    $('estadoTxt').textContent = on ? 'En línea' : 'Desconectada';
+    var ocupada = on && !!estado.ocupada;
+    $('estado').className = 'pastilla ' + (ocupada ? 'ocu' : on ? 'on' : 'off');
+    var cambiando = wifi.fase === 'cambiando';
+    $('estadoTxt').textContent = ocupada ? 'Ocupada' : on ? 'En línea' : (cambiando ? 'Cambiando de wifi' : 'Desconectada');
     $('version').textContent = estado.version || '–';
     $('versionTxt').textContent = estado.version ? 'Versión ' + estado.version : '–';
     $('wifiTxt').textContent = estado.wifi ? estado.wifi + (estado.senal != null ? ' · señal ' + estado.senal + ' %' : '') : '–';
@@ -445,10 +516,13 @@ body.error .app,body.error .pestanas{display:none}
       $('bateriaTxt').textContent = n + ' %';
       b.className = 'bateria' + (estado.cargando ? ' carga' : (n <= 15 ? ' baja' : ''));
     } else b.hidden = true;
-    ['probarCara', 'probarVolumen', 'verFotos', 'probarBorde', 'reiniciar'].forEach(function (id) { $(id).disabled = !on; });
+    ['probarCara', 'probarVolumen', 'verFotos', 'probarBorde', 'reiniciar', 'aReposo'].forEach(function (id) { $(id).disabled = !on; });
     pintarJuegos();
+    pintarWifi();
     $('avisoOff').classList.toggle('oculto', on);
     $('avisoOff2').classList.toggle('oculto', on);
+    $('avisoOcupada').classList.toggle('oculto', !ocupada);
+    pintarTempo();
     pintarHeroe();
   }
 
@@ -561,7 +635,7 @@ body.error .app,body.error .pestanas{display:none}
     $('juegoAhoraTxt').textContent = ahora ? 'Jugando a ' + nombreJuego(ahora) : '';
     $('juegoUltimo').classList.toggle('oculto', !ult || !!ahora);
     $('juegoUltimo').textContent = ult ? 'Última partida: ' + ult : '';
-    var rec = (estado && estado.records) || {}, on = !!(estado && estado.conectada);
+    var rec = (estado && estado.records) || {}, on = !!(estado && estado.conectada) && !estado.ocupada;
     $('juegos').innerHTML = JUEGOS.map(function (j) {
       var r = rec[j[0]], sub = j[3] ? (r != null && r !== '' && isFinite(r) ? 'Récord: ' + j[3](Number(r)) : 'Sin récord') : 'Al azar';
       return '<button type="button" class="juego" data-j="' + j[0] + '"' + (on ? '' : ' disabled') + '><svg aria-hidden="true"><use href="#' + j[2] + '"/></svg><span>' + j[1] + '<small>' + sub + '</small></span></button>';
@@ -573,6 +647,132 @@ body.error .app,body.error .pestanas{display:none}
     orden({ orden: 'juego', juego: j[0] }, b, '¡A jugar a ' + j[1].toLowerCase() + '! Mira a Donna.');
   });
   $('salirJuego').onclick = function () { orden({ orden: 'juego', juego: 'salir' }, this, 'Donna sale del juego.'); };
+  $('aReposo').onclick = function () { orden({ orden: 'reposo' }, this, 'Donna se va a reposo.'); };
+  // ---------- Temporizador ----------
+  // La placa cuenta el tiempo; el panel solo hace la cuenta atrás con lo último que dijo (restante + hora en que lo dijo)
+  var RAPIDOS = [1, 3, 5, 10, 15];
+  $('tempoRapidos').innerHTML = RAPIDOS.map(function (m) { return '<button type="button" data-m="' + m + '">' + m + ' min</button>'; }).join('');
+  function mmss(seg) { seg = Math.max(0, Math.round(seg)); var h = Math.floor(seg / 3600), m = Math.floor(seg % 3600 / 60), s = seg % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+  function durTxt(seg) { var m = Math.round(seg / 60); return seg < 60 ? seg + ' segundos' : m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min'; }
+  function tempoFin() {
+    var r = Number(estado.temporizador_restante) || 0;
+    if (!estado.conectada || r <= 0 || !estado.temporizador_hora) return 0;
+    return new Date(estado.temporizador_hora).getTime() + r * 1000;
+  }
+  function pintarTempo() {
+    var fin = tempoFin(), queda = fin ? (fin - Date.now()) / 1000 : 0, total = Number(estado.temporizador_total) || 0;
+    var activo = queda > 0;
+    $('tempoActivo').classList.toggle('oculto', !activo);
+    $('tempoNuevo').classList.toggle('oculto', activo);
+    var on = !!estado.conectada;
+    [].forEach.call($('tempoRapidos').children, function (b) { b.disabled = !on; });
+    $('tempoPoner').disabled = !on; $('tempoCancelar').disabled = !on;
+    if (activo) {
+      $('tempoQueda').textContent = mmss(queda);
+      $('tempoDe').textContent = total ? 'de ' + durTxt(total) : '';
+      $('tempoBarra').style.width = (total ? Math.max(0, Math.min(100, queda / total * 100)) : 0) + '%';
+    }
+  }
+  setInterval(function () { if (!document.hidden) pintarTempo(); }, 1000);
+  function ponerTempo(seg, btn) {
+    orden({ orden: 'temporizador', segundos: seg }, btn, 'Temporizador de ' + durTxt(seg) + ' en marcha.');
+    setTimeout(refrescar, 2500);
+  }
+  $('tempoRapidos').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) ponerTempo(Number(b.getAttribute('data-m')) * 60, b); });
+  $('tempoPoner').onclick = function () {
+    var m = Math.round(Number($('tempoMin').value));
+    if (!(m >= 1 && m <= 1440)) { toast('Pon entre 1 y 1440 minutos.', 'error'); return; }
+    ponerTempo(m * 60, this);
+  };
+  $('tempoCancelar').onclick = function () { orden({ orden: 'temporizador_cancelar' }, this, 'Temporizador cancelado.'); setTimeout(refrescar, 2500); };
+  function refrescar() { leer().then(function (d) { aplicar(d, false); }).catch(function () {}); }
+  // ---------- Cambiar de wifi ----------
+  var wifi = { fase: '', red: null, lista: null, timer: null };
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function barras(dbm) {
+    var n = dbm >= -55 ? 4 : dbm >= -65 ? 3 : dbm >= -75 ? 2 : 1, h = '';
+    for (var i = 1; i <= 4; i++) h += '<i class="' + (i <= n ? 'on' : '') + '" style="height:' + (3 + i * 3) + 'px"></i>';
+    return '<span class="barras" aria-hidden="true">' + h + '</span>';
+  }
+  // Una respuesta es nueva si su hora ha cambiado desde que pedimos (no depende del reloj del móvil)
+  function nueva(hora, antes) { return !!hora && hora !== antes; }
+  function wifiMsg(txt, tipo) { var m = $('wifiMsg'); m.textContent = txt || ''; m.className = 'wifiMsg ' + (tipo || '') + (txt ? '' : ' oculto'); }
+  function pintarRedes(lista) {
+    var vistas = {}, r = [];
+    (lista || []).forEach(function (x) { var n = String(x.ssid || ''); if (n && !vistas[n]) { vistas[n] = 1; r.push(x); } });
+    r.sort(function (a, b) { return (b.senal || -100) - (a.senal || -100); });
+    wifi.lista = r;
+    $('redes').innerHTML = r.map(function (x, i) {
+      return '<button type="button" class="red" data-i="' + i + '">' + barras(Number(x.senal)) + '<span class="nom">' + esc(x.ssid) + '</span>' + (x.abierta ? '<small>abierta</small>' : '<svg class="i" aria-label="con contraseña"><use href="#i-candado"/></svg>') + '</button>';
+    }).join('') + '<button type="button" class="red otra" data-i="otra"><span class="nom">Otra red (escribir el nombre)</span></button>';
+    $('redes').classList.remove('oculto');
+    if (!r.length) wifiMsg('Donna no ve ninguna red. Acércala al router y vuelve a buscar.', 'mal');
+  }
+  function elegirRed(x) {
+    wifi.red = x;
+    [].forEach.call(document.querySelectorAll('.red'), function (b) { b.classList.toggle('sel', x ? b.getAttribute('data-i') === String(wifi.lista.indexOf(x)) : b.getAttribute('data-i') === 'otra'); });
+    $('conectar').classList.remove('oculto');
+    $('wifiSsid').value = x ? x.ssid : '';
+    $('wifiSsid').parentNode.querySelector('label[for=wifiSsid]').classList.toggle('oculto', !!x);
+    $('wifiSsid').classList.toggle('oculto', !!x);
+    $('claveFila').classList.toggle('oculto', !!(x && x.abierta));
+    $('wifiClave').value = '';
+    wifiMsg('');
+    (x ? (x.abierta ? $('conectarWifi') : $('wifiClave')) : $('wifiSsid')).focus();
+  }
+  $('redes').addEventListener('click', function (e) {
+    var b = e.target.closest('.red'); if (!b || wifi.fase) return;
+    var i = b.getAttribute('data-i');
+    elegirRed(i === 'otra' ? null : wifi.lista[Number(i)]);
+  });
+  $('verClave').onclick = function () { var c = $('wifiClave'), v = c.type === 'password'; c.type = v ? 'text' : 'password'; this.textContent = v ? 'Ocultar' : 'Ver'; };
+  function esperar(cada, hasta, listo, fin) {
+    clearTimeout(wifi.timer);
+    var t0 = Date.now();
+    (function vuelta() {
+      leer().then(function (d) { aplicar(d, false); if (listo(d.estado || {})) return fin(true); seguir(); }).catch(seguir);
+      function seguir() { if (Date.now() - t0 > hasta) return fin(false); wifi.timer = setTimeout(vuelta, cada); }
+    })();
+  }
+  function pintarWifi() {
+    var on = !!estado.conectada, ocupado = !!wifi.fase;
+    $('buscarRedes').disabled = ocupado || !on;
+    $('buscarTxt').textContent = wifi.fase === 'buscando' ? 'Buscando redes…' : (wifi.lista ? 'Buscar otra vez' : 'Buscar redes');
+    $('conectarWifi').disabled = ocupado;
+    $('conectarWifi').textContent = wifi.fase === 'cambiando' ? 'Cambiando de red…' : 'Conectar a Donna';
+  }
+  $('buscarRedes').onclick = function () {
+    wifi.fase = 'buscando'; var antes = estado.redes_hora; wifiMsg(''); pintarWifi();
+    llamar('donna-panel-orden', { orden: 'buscar_redes' }).then(function () {
+      esperar(2500, 25000, function (e) { return nueva(e.redes_hora, antes); }, function (ok) {
+        wifi.fase = ''; pintarWifi();
+        if (ok) pintarRedes(estado.redes); else wifiMsg('Donna no ha contestado con la lista. Si está hablando o jugando, espera a que acabe y vuelve a buscar.', 'mal');
+      });
+    }).catch(function () { wifi.fase = ''; pintarWifi(); toast('No se ha podido enviar. Inténtalo otra vez.', 'error'); });
+  };
+  $('conectarWifi').onclick = function () {
+    var ssid = wifi.red ? wifi.red.ssid : $('wifiSsid').value.trim();
+    var abierta = !!(wifi.red && wifi.red.abierta);
+    var clave = abierta ? '' : $('wifiClave').value;
+    if (!ssid) { wifiMsg('Escribe el nombre de la red.', 'mal'); return; }
+    if (!abierta && wifi.red && (clave.length < 8 || clave.length > 63)) { wifiMsg('La contraseña de una wifi tiene entre 8 y 63 caracteres.', 'mal'); return; }
+    if (!wifi.red && clave && clave.length < 8) { wifiMsg('La contraseña de una wifi tiene al menos 8 caracteres.', 'mal'); return; }
+    wifi.fase = 'cambiando'; var antes = estado.wifi_resultado_hora; pintarWifi(); pintarEstado();
+    wifiMsg('Donna se está cambiando a «' + ssid + '». Se desconectará unos segundos: es normal.', '');
+    llamar('donna-panel-wifi', { ssid: ssid, clave: clave }).then(function () {
+      $('wifiClave').value = '';
+      esperar(4000, 90000, function (e) { return nueva(e.wifi_resultado_hora, antes) && !!e.wifi_resultado; }, function (ok) {
+        wifi.fase = ''; pintarWifi(); pintarEstado();
+        var r = estado.wifi_resultado;
+        if (!ok) wifiMsg('No sé si lo ha conseguido. Mira si el panel la vuelve a ver en línea; si no, enciende el punto de acceso del móvil.', 'mal');
+        else if (r === 'conectada') { wifiMsg('Hecho: Donna ya está en «' + (estado.wifi_ssid || ssid) + '» y la recordará. Ya puedes apagar el punto de acceso.', 'ok'); $('conectar').classList.add('oculto'); $('redes').classList.add('oculto'); wifi.lista = null; wifi.red = null; }
+        else if (r === 'clave_incorrecta') wifiMsg('La contraseña no vale. Donna ha vuelto a la red de antes: revísala y prueba otra vez.', 'mal');
+        else if (r === 'no_encontrada') wifiMsg('Donna no encuentra «' + ssid + '». Comprueba el nombre o acércala al router.', 'mal');
+        else wifiMsg('Donna no ha podido conectarse. Prueba otra vez.', 'mal');
+        pintarWifi();
+      });
+    }).catch(function () { wifi.fase = ''; pintarWifi(); pintarEstado(); wifiMsg(''); toast('No se ha podido enviar. Inténtalo otra vez.', 'error'); });
+  };
   var reiniciarArmado = null;
   $('reiniciar').onclick = function () {
     if (!reiniciarArmado) {
@@ -588,6 +788,11 @@ body.error .app,body.error .pestanas{display:none}
   function llamar(ruta, datos) {
     if (DEMO) {
       if (ruta === 'donna-panel-update') Object.assign(DEMO_DATOS.ajustes, datos.ajustes);
+      var ahora = function () { return new Date().toISOString(); }, E = DEMO_DATOS.estado;
+      if (datos.orden === 'temporizador') { E.temporizador_total = datos.segundos; E.temporizador_restante = datos.segundos; E.temporizador_hora = ahora(); }
+      if (datos.orden === 'temporizador_cancelar') { E.temporizador_restante = 0; E.temporizador_hora = ahora(); }
+      if (ruta === 'donna-panel-orden' && datos.orden === 'buscar_redes') setTimeout(function () { E.redes_hora = ahora(); E.redes = [{ ssid: 'MiFibra-938E', senal: -48, abierta: false }, { ssid: 'Casa de Pepe', senal: -61, abierta: false }, { ssid: 'Un rabo pa ti', senal: -52, abierta: false }, { ssid: 'Bar Manolo <gratis>', senal: -80, abierta: true }, { ssid: 'vodafone4A21', senal: -71, abierta: false }]; }, 2000);
+      if (ruta === 'donna-panel-wifi') setTimeout(function () { E.wifi_resultado_hora = ahora(); E.wifi_ssid = datos.ssid; E.wifi_resultado = datos.clave === 'malamala' ? 'clave_incorrecta' : 'conectada'; if (E.wifi_resultado === 'conectada') E.wifi = datos.ssid; }, 5000);
       return new Promise(function (ok) { setTimeout(function () { ok({ ok: true }); }, 600); });
     }
     return fetch(N8N + '/webhook/' + ruta, {
