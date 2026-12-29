@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0D12">
 <meta name="referrer" content="no-referrer">
 <title>Panel de Donna</title>
-<meta name="claude:search" content="Panel de control para el móvil de una asistente de voz en una placa con pantalla redonda. Muestra su estado y batería, deja elegir y probar sus caras animadas turquesa, y cambiar volumen, brillo, fotos en reposo y apagado. Estilo oscuro con pestañas abajo, como una app.">
+<meta name="claude:search" content="Panel de control para el móvil de una asistente de voz en una placa con pantalla redonda. En Inicio se ve cómo está y se duerme, se apaga, se cambia el volumen o se pone un temporizador; aparte van los juegos, el aspecto (colores, aro, fotos y caras animadas) y los ajustes. Estilo oscuro con pestañas abajo, como una app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -195,6 +195,69 @@ body.error .app,body.error .pestanas{display:none}
 .ultimo{margin:0 0 8px;font-size:14px;color:var(--gris)}
 .juego-ahora.oculto,.ultimo.oculto{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Rediseño ===== */
+html,body{height:100%}
+.app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.cab{padding-top:calc(12px + env(safe-area-inset-top))}
+.tarjeta{gap:14px}
+.tarjeta h2,.panel h2{font-size:17px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+.etiqueta{font-size:15px;color:var(--suave)}
+.ayuda{font-size:14px}
+.oculto{display:none!important}
+.heroe{padding:12px 0 20px;gap:4px}
+.marco{position:relative;width:192px;height:192px;display:grid;place-items:center}
+.marco .pantalla{width:164px;height:164px}
+.heroe:not(.chico) .pantalla{box-shadow:0 0 0 1px #20262C}
+.marcas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.heroe .estadoGrande{margin:10px 0 0;font-size:24px;font-weight:600;line-height:1.15;text-align:center}
+.heroe .pie{font-size:15px;text-align:center;line-height:1.4;max-width:300px}
+.heroe.chico{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:4;background:var(--fondo);padding:4px 0 12px}
+.heroe.chico .marco{width:128px;height:128px}.heroe.chico .marco .pantalla{width:112px;height:112px}
+.heroe.chico .estadoGrande,.heroe.chico .pie,.heroe.chico .marcas{display:none}
+.heroe.fuera{display:none}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tecla{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;border:0;border-radius:20px;background:var(--tarjeta);color:var(--texto);font-size:15px;font-weight:500;cursor:pointer;padding:10px 6px}
+.tecla svg.i{width:26px;height:26px;color:var(--turq)}
+.tecla.rojo svg.i{color:var(--coral)}
+.tecla:active,.juego:active,.cara:active,.tempoRapidos button:active{transform:scale(.97)}
+.tecla:disabled{opacity:.4;cursor:default}
+.accion.llena{font-weight:600}
+.vol{display:grid;grid-template-columns:24px minmax(0,1fr) 52px;align-items:center;gap:12px}
+.vol svg.i{width:24px;height:24px;color:var(--turq)}.vol .valor{text-align:right}
+input[type=range]{height:44px}
+.tempoRapidos{margin:0}
+.ajusta{display:grid;grid-template-columns:repeat(2,48px) minmax(0,1fr) repeat(2,48px);gap:6px;align-items:center}
+.ajusta button{min-height:48px;border:0;border-radius:12px;background:var(--hundido);color:var(--texto);font-size:15px;cursor:pointer}
+.ajusta output{text-align:center;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.tempoReloj span{color:#FFB347}
+.nota{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:14px;background:#2A2310;color:var(--ambar);font-size:14px;line-height:1.4}
+.nota.mal{background:#251613;color:var(--coral)}.nota svg.i{width:18px;height:18px;margin-top:1px}
+.juego{min-height:76px;background:var(--tarjeta);border-radius:20px;padding:12px 14px}
+.juego small{font-size:13px}
+.inter{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;background:none;border:0;padding:0;color:var(--texto);font-size:17px;font-weight:600;cursor:pointer;text-align:left}
+.inter i{flex:none;width:52px;height:32px;border-radius:16px;background:#3A4248;position:relative;transition:background .15s}
+.inter i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--texto);transition:transform .15s}
+.inter[aria-checked=true] i{background:var(--turq)}.inter[aria-checked=true] i::after{transform:translateX(20px);background:var(--fondo)}
+.color{width:44px;height:44px}
+.seg.dosOp{grid-template-columns:1fr 1fr}.seg button{min-height:44px}
+.caras{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cara{font-size:12px;color:var(--suave);padding:8px 2px 10px}
+.gestos{margin:0;display:grid;gap:12px}
+.gestos div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;font-size:15px;line-height:1.35}
+.gestos dt{color:var(--gris)}.gestos dd{margin:0}
+.item{width:100%;background:none;border:0;font-size:15px;text-align:left;cursor:pointer;font-family:inherit}
+div.item{cursor:default}
+.item .ic{width:22px;height:22px}
+.pestana{font-size:13px}
+.fondoHoja{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.hoja{width:100%;max-width:480px;background:#1E2328;border-radius:24px 24px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.hoja h2{margin:0;font-size:20px}.hoja p{margin:0 0 6px;color:var(--suave);font-size:15px;line-height:1.45}
+.hoja .accion.si{background:var(--coral);border-color:var(--coral);color:#240B05;font-weight:600}
+.hoja .accion.no{border-color:#3A4248;color:var(--texto)}
+.muestra{max-width:480px;margin:0 auto;padding:12px 16px 4px;display:grid;gap:8px}
+.muestra p{margin:0;font-size:14px;color:var(--ambar);line-height:1.4}
+.muestra select{min-height:44px;width:100%;border-radius:12px;border:1px solid #4A4020;background:#221D10;color:var(--texto);font:16px Rubik,system-ui,sans-serif;padding:0 10px}
 </style>
 </head>
 <body class="cargando">
@@ -231,6 +294,17 @@ body.error .app,body.error .pestanas{display:none}
   <symbol id="i-anillo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="2 2"/></symbol>
 </svg>
 
+<div class="muestra oculto" id="demo">
+  <p>Prototipo con datos inventados: nada llega a Donna.</p>
+  <select id="demoEstado" aria-label="Situación de Donna que quieres ver">
+    <option value="libre">Ver a Donna: despierta y libre</option>
+    <option value="ocupada">Ver a Donna: en una conversación</option>
+    <option value="dormida">Ver a Donna: dormida</option>
+    <option value="tempo">Ver a Donna: con temporizador</option>
+    <option value="juego">Ver a Donna: jugando</option>
+    <option value="fuera">Ver a Donna: sin conexión</option>
+  </select>
+</div>
 <div class="app" id="app">
   <header class="cab">
     <h1>Donna</h1>
@@ -244,141 +318,86 @@ body.error .app,body.error .pestanas{display:none}
     </div>
   </header>
 
-  <p class="demo oculto" id="demo"><svg class="i"><use href="#i-alerta"/></svg><span>Vista de prueba: los datos son inventados y nada llega a la placa todavía.</span></p>
-
   <section class="heroe" id="heroe">
-    <div class="pantalla" id="pantalla"></div>
-    <div class="pie" id="heroePie">Cargando…</div>
-    <div class="datos">Programa <span id="version">–</span> · última conexión <span id="ultima">–</span></div>
+    <div class="marco"><svg class="marcas" id="marcas" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="pantalla" id="pantalla"></div></div>
+    <p class="estadoGrande" id="heroeTitulo">Cargando…</p>
+    <div class="pie" id="heroePie"></div>
   </section>
 
-  <div class="huecos"><div class="hueco"></div><div class="hueco bajo"></div><div class="hueco"></div></div>
+  <div class="huecos"><div class="hueco"></div><div class="hueco bajo"></div></div>
 
-  <!-- ===== Donna ===== -->
-  <div class="panel ver" id="p-donna">
-    <p class="aviso-linea oculto" id="avisoOff"><svg class="i"><use href="#i-alerta"/></svg><span>Donna está desconectada; las pruebas funcionarán cuando vuelva.</span></p>
+  <!-- ===== Inicio ===== -->
+  <div class="panel ver" id="p-inicio">
+    <button type="button" class="accion llena oculto" id="despertar"><svg class="i"><use href="#i-sol"/></svg>Despertar a Donna</button>
+    <button type="button" class="accion oculto" id="salirInicio"><svg class="i"><use href="#i-x"/></svg>Salir del juego</button>
+    <div class="tres" id="teclas">
+      <button type="button" class="tecla" id="dormir"><svg class="i"><use href="#i-luna"/></svg>Dormir</button>
+      <button type="button" class="tecla" id="aReposo"><svg class="i"><use href="#i-fotos"/></svg>Fotos</button>
+      <button type="button" class="tecla rojo" id="apagar"><svg class="i"><use href="#i-apagar"/></svg>Apagar</button>
+    </div>
     <section class="tarjeta">
-      <h2>Colores</h2>
-      <div class="campo">
-        <span class="etiqueta">Cara <i class="punto" data-k="color_cara"></i></span>
-        <div class="colores" id="coloresCara"></div>
+      <h2>Volumen</h2>
+      <div class="vol"><svg class="i"><use href="#i-sonido"/></svg><input type="range" id="volumen" min="10" max="100" step="5" aria-label="Volumen"><span class="valor" id="volumenTxt"></span></div>
+    </section>
+    <section class="tarjeta" id="tempoCaja">
+      <h2>Temporizador</h2>
+      <div class="tempo oculto" id="tempoActivo">
+        <div class="tempoReloj"><span id="tempoQueda">0:00</span><small id="tempoDe"></small></div>
+        <button type="button" class="accion peligro" id="tempoCancelar"><svg class="i"><use href="#i-x"/></svg>Cancelar temporizador</button>
       </div>
-      <div class="campo">
-        <span class="etiqueta">Aro <i class="punto" data-k="color_aro"></i></span>
-        <div class="colores" id="coloresAro"></div>
-      </div>
-      <div class="campo">
-        <span class="etiqueta">Brillo del aro <i class="punto" data-k="aro"></i></span>
-        <div class="seg" id="aro" role="group" aria-label="Brillo del aro">
-          <button type="button" data-v="sin">Sin</button><button type="button" data-v="suave">Suave</button><button type="button" data-v="fuerte">Fuerte</button>
+      <div class="tempo" id="tempoNuevo">
+        <div class="tempoRapidos" id="tempoRapidos"></div>
+        <div class="tempo oculto" id="tempoOtro">
+          <div class="ajusta"><button type="button" data-s="-5" aria-label="5 minutos menos">−5</button><button type="button" data-s="-1" aria-label="1 minuto menos">−1</button><output id="tempoMin">25 min</output><button type="button" data-s="1" aria-label="1 minuto más">+1</button><button type="button" data-s="5" aria-label="5 minutos más">+5</button></div>
+          <button type="button" class="accion llena" id="tempoPoner">Empezar</button>
         </div>
-        <p class="ayuda">El aro se enciende al despertar a Donna. Arriba ves cómo quedará.</p>
       </div>
     </section>
+  </div>
+
+  <!-- ===== Juegos ===== -->
+  <div class="panel" id="p-juegos">
+    <p class="nota oculto" id="notaJuegos"><svg class="i"><use href="#i-alerta"/></svg><span id="notaJuegosTxt"></span></p>
+    <div class="juego-ahora oculto" id="juegoAhora" style="margin:0"><span id="juegoAhoraTxt"></span><button type="button" class="salir" id="salirJuego" style="min-height:44px">Salir</button></div>
+    <div class="juegos" id="juegos"></div>
+    <p class="ultimo oculto" id="juegoUltimo" style="margin:4px 4px 0"></p>
+    <p class="ayuda" style="margin:0 4px">Elige uno y mira a Donna: se juega en su pantalla.</p>
+  </div>
+
+  <!-- ===== Aspecto ===== -->
+  <div class="panel" id="p-aspecto">
     <section class="tarjeta">
-      <div class="fila"><h2>Caras</h2><span class="almomento"><svg class="i"><use href="#i-rayo"/></svg>al momento</span></div>
-      <p class="ayuda" style="margin-top:-8px">Elige una cara y pulsa el botón para verla 5 segundos en la placa.</p>
-      <button type="button" class="accion" id="probarCara" disabled><svg class="i"><use href="#i-cara"/></svg><span id="probarCaraTxt">Ponerla 5 segundos</span></button>
+      <h2>Color de la cara</h2>
+      <div class="colores" id="coloresCara"></div>
+    </section>
+    <section class="tarjeta">
+      <button type="button" class="inter" id="aroSi" role="switch" aria-checked="true">Aro al escuchar<i></i></button>
+      <div class="campo" id="aroMas">
+        <div class="seg dosOp" id="aro" role="group" aria-label="Brillo del aro"><button type="button" data-v="suave">Suave</button><button type="button" data-v="fuerte">Fuerte</button></div>
+        <div class="colores" id="coloresAro" style="margin-top:6px"></div>
+      </div>
+      <p class="ayuda" id="aroAyuda"></p>
+    </section>
+    <section class="tarjeta">
+      <h2>Pantalla y fotos</h2>
+      <div class="campo"><span class="fila etiqueta">Brillo de la pantalla<span class="valor" id="brilloTxt"></span></span><input type="range" id="brillo" min="10" max="100" step="5" aria-label="Brillo de la pantalla"></div>
+      <div class="campo"><span class="fila etiqueta">Brillo de las fotos<span class="valor" id="fotosBrilloTxt"></span></span><input type="range" id="fotosBrillo" min="5" max="60" step="5" aria-label="Brillo de las fotos"></div>
+      <div class="campo"><span class="fila etiqueta">Las fotos salen tras<span class="valor" id="reposoTxt"></span></span><input type="range" id="reposo" min="1" max="15" step="1" aria-label="Minutos hasta las fotos"></div>
+      <div class="campo"><span class="fila etiqueta">Cambian cada<span class="valor" id="fotosCadaTxt"></span></span><input type="range" id="fotosCada" min="1" max="30" step="1" aria-label="Cada cuántos minutos cambia la foto"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>Caras</h2>
+      <p class="ayuda" style="margin-top:-6px">Toca una y Donna la pone 5 segundos.</p>
       <div class="caras" id="caras"></div>
     </section>
   </div>
 
   <!-- ===== Ajustes ===== -->
   <div class="panel" id="p-ajustes">
-    <section class="tarjeta">
-      <h2>Sonido y pantalla</h2>
-      <div class="campo">
-        <span class="fila etiqueta"><span style="display:flex;align-items:center;gap:6px">Volumen <i class="punto" data-k="volumen"></i></span><span class="valor" id="volumenTxt"></span></span>
-        <input type="range" id="volumen" min="10" max="100" step="5" aria-label="Volumen">
-        <p class="ayuda">Por encima de 70 puede volver el eco (Donna se oye a sí misma y se corta).</p>
-      </div>
-      <div class="campo">
-        <span class="fila etiqueta"><span style="display:flex;align-items:center;gap:6px">Brillo de la pantalla <i class="punto" data-k="brillo"></i></span><span class="valor" id="brilloTxt"></span></span>
-        <input type="range" id="brillo" min="10" max="100" step="5" aria-label="Brillo de la pantalla">
-      </div>
-    </section>
-    <section class="tarjeta">
-      <h2>Fotos en reposo</h2>
-      <div class="campo">
-        <span class="fila etiqueta"><span style="display:flex;align-items:center;gap:6px">Salen tras <i class="punto" data-k="reposo_min"></i></span><span class="valor" id="reposoTxt"></span></span>
-        <input type="range" id="reposo" min="1" max="15" step="1" aria-label="Minutos hasta las fotos">
-      </div>
-      <div class="campo">
-        <span class="fila etiqueta"><span style="display:flex;align-items:center;gap:6px">Cambian cada <i class="punto" data-k="fotos_cada_min"></i></span><span class="valor" id="fotosCadaTxt"></span></span>
-        <input type="range" id="fotosCada" min="1" max="30" step="1" aria-label="Cada cuántos minutos cambia la foto">
-      </div>
-      <div class="campo">
-        <span class="fila etiqueta"><span style="display:flex;align-items:center;gap:6px">Brillo de las fotos <i class="punto" data-k="fotos_brillo"></i></span><span class="valor" id="fotosBrilloTxt"></span></span>
-        <input type="range" id="fotosBrillo" min="5" max="60" step="5" aria-label="Brillo de las fotos">
-        <p class="ayuda">Bajo a propósito: una imagen fija con mucho brillo puede quedarse marcada en la pantalla.</p>
-      </div>
-    </section>
-    <section class="tarjeta">
-      <h2>Con batería</h2>
-      <p class="ayuda" style="margin-top:-8px">Con el cable USB puesto, Donna nunca se apaga.</p>
-      <div class="campo">
-        <span class="fila etiqueta"><span style="display:flex;align-items:center;gap:6px">Apagar la pantalla tras <i class="punto" data-k="bat_pantalla_min"></i></span><span class="valor" id="batPantallaTxt"></span></span>
-        <input type="range" id="batPantalla" min="1" max="10" step="1" aria-label="Minutos hasta apagar la pantalla">
-      </div>
-      <div class="campo">
-        <span class="fila etiqueta"><span style="display:flex;align-items:center;gap:6px">Apagar la placa tras <i class="punto" data-k="bat_apagar_min"></i></span><span class="valor" id="batApagarTxt"></span></span>
-        <input type="range" id="batApagar" min="2" max="30" step="1" aria-label="Minutos hasta apagar la placa">
-      </div>
-    </section>
-  </div>
-
-  <!-- ===== Probar ===== -->
-  <div class="panel" id="p-probar">
-    <p class="aviso-linea oculto" id="avisoOff2"><svg class="i"><use href="#i-alerta"/></svg><span>Donna está desconectada; esto funcionará cuando vuelva.</span></p>
-    <p class="aviso-linea ocupada oculto" id="avisoOcupada"><svg class="i"><use href="#i-alerta"/></svg><span>Donna está en una conversación: no hará caso a los juegos ni a las pruebas hasta que acabe.</span></p>
-    <section class="tarjeta">
-      <div class="fila"><h2>Juegos</h2><span class="almomento"><svg class="i"><use href="#i-rayo"/></svg>empieza en Donna</span></div>
-      <div class="juego-ahora oculto" id="juegoAhora"><span id="juegoAhoraTxt"></span><button type="button" class="salir" id="salirJuego">Salir del juego</button></div>
-      <p class="ultimo oculto" id="juegoUltimo"></p>
-      <div class="juegos" id="juegos"></div>
-      <p class="ayuda">Toca un juego y mira a Donna: se juega en la placa. Si está hablando o boca abajo, no empieza.</p>
-    </section>
-    <section class="tarjeta">
-      <div class="fila"><h2>Temporizador</h2><span class="almomento"><svg class="i"><use href="#i-reloj"/></svg>suena en Donna</span></div>
-      <div class="tempo oculto" id="tempoActivo">
-        <div class="tempoReloj"><span id="tempoQueda">0:00</span><small id="tempoDe"></small></div>
-        <div class="tempoBarra"><i id="tempoBarra"></i></div>
-        <button type="button" class="accion peligro" id="tempoCancelar"><svg class="i"><use href="#i-x"/></svg>Cancelar temporizador</button>
-      </div>
-      <div id="tempoNuevo">
-        <div class="tempoRapidos" id="tempoRapidos"></div>
-        <div class="tempoOtro"><label class="etq" for="tempoMin">Otro (minutos)</label><input type="number" id="tempoMin" min="1" max="180" step="1" inputmode="numeric" placeholder="25"><button type="button" class="accion" id="tempoPoner">Poner</button></div>
-      </div>
-    </section>
-    <section class="tarjeta">
-      <div class="fila"><h2>Al momento</h2><span class="almomento"><svg class="i"><use href="#i-rayo"/></svg>no se guarda</span></div>
-      <button type="button" class="accion" id="aReposo" disabled><svg class="i"><use href="#i-luna"/></svg>Mandar a reposo ya</button>
-      <button type="button" class="accion" id="probarVolumen" disabled><svg class="i"><use href="#i-sonido"/></svg>Probar volumen</button>
-      <button type="button" class="accion" id="verFotos" disabled><svg class="i"><use href="#i-fotos"/></svg>Enseñar las fotos ya</button>
-      <button type="button" class="accion" id="probarBorde" disabled><svg class="i"><use href="#i-anillo"/></svg>Encender el aro</button>
-      <div class="energia oculto" id="energia">
-        <div class="sep"></div>
-        <button type="button" class="accion" id="dormir" disabled><svg class="i"><use href="#i-luna"/></svg><span id="dormirTxt">Dormir (modo bolsillo)</span></button>
-        <p class="ayuda" id="dormirAyuda">Pantalla apagada y sin escuchar, pero conectada: la despiertas desde aquí. Gasta más batería que apagada.</p>
-        <button type="button" class="accion peligro" id="apagar" disabled><svg class="i"><use href="#i-apagar"/></svg><span id="apagarTxt">Apagar Donna</span></button>
-        <p class="ayuda">Apagada no se puede encender desde el panel: solo con el botón PWR de la placa.</p>
-      </div>
-      <div class="sep"></div>
-      <button type="button" class="accion peligro" id="reiniciar" disabled><svg class="i"><use href="#i-reintentar"/></svg><span id="reiniciarTxt">Reiniciar Donna</span></button>
-      <p class="ayuda" style="margin-top:-8px">Tarda unos 20 segundos en volver.</p>
-    </section>
-  </div>
-
-  <!-- ===== Más ===== -->
-  <div class="panel" id="p-mas">
-    <p class="titulito" style="margin-top:0">Placa</p>
-    <div class="lista">
-      <div class="item"><svg class="i ic"><use href="#i-wifi"/></svg><span class="t">Wifi<small id="wifiTxt">–</small></span></div>
-      <div class="item"><svg class="i ic"><use href="#i-chip"/></svg><span class="t">Programa de la placa<small id="versionTxt">–</small></span></div>
-    </div>
     <section class="tarjeta" id="wifiCaja">
-      <h2>Cambiar de wifi</h2>
-      <p class="ayuda">Si Donna no tiene internet (por ejemplo, en casa de un amigo), enciende primero el punto de acceso del móvil: Donna se conecta sola a él.</p>
+      <h2>Wifi</h2>
+      <p style="margin:0" id="wifiTxt">–</p>
+      <p class="ayuda">Fuera de casa, enciende antes el punto de acceso del móvil: Donna se conecta sola a él.</p>
       <button type="button" class="accion" id="buscarRedes"><svg class="i"><use href="#i-wifi"/></svg><span id="buscarTxt">Buscar redes</span></button>
       <div class="redes oculto" id="redes"></div>
       <div class="conectar oculto" id="conectar">
@@ -401,35 +420,45 @@ body.error .app,body.error .pestanas{display:none}
         <p class="ayuda">También sirve para las redes de hotel o aeropuerto que piden aceptar condiciones: ahí sigue con el punto de acceso del móvil.</p>
       </details>
     </section>
-    <p class="titulito">Voz y personalidad</p>
+    <section class="tarjeta">
+      <h2>Ahorro de batería</h2>
+      <p class="ayuda" style="margin-top:-6px">Solo cuenta sin cable. Enchufada, Donna no se apaga.</p>
+      <div class="campo"><span class="fila etiqueta">Pantalla apagada tras<span class="valor" id="batPantallaTxt"></span></span><input type="range" id="batPantalla" min="1" max="10" step="1" aria-label="Minutos hasta apagar la pantalla"></div>
+      <div class="campo"><span class="fila etiqueta">Donna apagada tras<span class="valor" id="batApagarTxt"></span></span><input type="range" id="batApagar" min="2" max="30" step="1" aria-label="Minutos hasta apagar la placa"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>Gestos de Donna</h2>
+      <dl class="gestos">
+        <div><dt>Botón de la placa</dt><dd>Hablarle o cortarla</dd></div>
+        <div><dt>Deslizar arriba o abajo</dt><dd>Volumen</dd></div>
+        <div><dt>Deslizar a un lado</dt><dd>Menú de juegos</dd></div>
+        <div><dt>Mantener pulsado y girar por el borde</dt><dd>Temporizador</dd></div>
+        <div><dt>Mantener pulsado en un juego</dt><dd>Salir</dd></div>
+        <div><dt>Ponerla boca abajo</dt><dd>No molestar</dd></div>
+      </dl>
+    </section>
     <div class="lista">
-      <a class="item" href="https://xiaozhi-servidor.kys1r3.easypanel.host" target="_blank" rel="noopener"><svg class="i ic"><use href="#i-servidor"/></svg><span class="t">Panel del servidor<small>Voz, personalidad y memoria de Donna (está en chino: usa el traductor de Chrome)</small></span><svg class="i ic"><use href="#i-fuera"/></svg></a>
+      <a class="item" href="https://xiaozhi-servidor.kys1r3.easypanel.host" target="_blank" rel="noopener"><svg class="i ic"><use href="#i-servidor"/></svg><span class="t">Voz, personalidad y memoria<small>Se abre el panel del servidor, en chino: usa el traductor de Chrome</small></span><svg class="i ic"><use href="#i-fuera"/></svg></a>
+      <button type="button" class="item" id="reiniciar"><svg class="i ic"><use href="#i-reintentar"/></svg><span class="t">Reiniciar a Donna<small>Tarda unos 20 segundos en volver</small></span></button>
+      <div class="item"><svg class="i ic"><use href="#i-chip"/></svg><span class="t">Programa de la placa<small><span id="versionTxt">–</span> · última conexión <span id="ultima">–</span></small></span></div>
     </div>
   </div>
 </div>
 
+<div class="fondoHoja oculto" id="fondoHoja"><div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaTitulo"><h2 id="hojaTitulo"></h2><p id="hojaTexto"></p><button type="button" class="accion si" id="hojaSi"></button><button type="button" class="accion no" id="hojaNo">Cancelar</button></div></div>
 <div class="fallo" id="fallo">
   <div class="pantalla" id="falloCara"></div>
   <h2 id="falloTitulo">Vaya, no me llega nada</h2>
   <p id="falloTexto">No he podido cargar los ajustes. Revisa la conexión.</p>
   <button type="button" class="accion" id="reintentar"><svg class="i"><use href="#i-reintentar"/></svg>Reintentar</button>
 </div>
-
-<div class="guardarBarra" id="guardarBarra">
-  <div class="dentro">
-    <span class="cuantos" id="cuantos">1 cambio</span>
-    <button type="button" class="descartar" id="descartar">Descartar</button>
-    <button type="button" class="guardar" id="guardar">Guardar</button>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status"><svg class="i"><use href="#i-ok"/></svg><span id="toastTxt"></span><button type="button" id="toastX" class="oculto" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
 
 <nav class="pestanas"><div class="dentro">
-  <button type="button" class="pestana sel" data-p="donna"><svg class="i"><use href="#i-cara"/></svg>Donna<i class="punto" id="pp-donna"></i></button>
-  <button type="button" class="pestana" data-p="ajustes"><svg class="i"><use href="#i-ajustes"/></svg>Ajustes<i class="punto" id="pp-ajustes"></i></button>
-  <button type="button" class="pestana" data-p="probar"><svg class="i"><use href="#i-rayo"/></svg>Probar<i class="punto" id="pp-probar"></i></button>
-  <button type="button" class="pestana" data-p="mas"><svg class="i"><use href="#i-mas"/></svg>Más<i class="punto" id="pp-mas"></i></button>
+  <button type="button" class="pestana sel" data-p="inicio"><svg class="i"><use href="#i-cara"/></svg>Inicio</button>
+  <button type="button" class="pestana" data-p="juegos"><svg class="i"><use href="#i-dado"/></svg>Juegos</button>
+  <button type="button" class="pestana" data-p="aspecto"><svg class="i"><use href="#i-sol"/></svg>Aspecto</button>
+  <button type="button" class="pestana" data-p="ajustes"><svg class="i"><use href="#i-ajustes"/></svg>Ajustes</button>
 </div></nav>
 
 <script>
@@ -464,7 +493,10 @@ body.error .app,body.error .pestanas{display:none}
   function min(v) { return v == 1 ? '1 minuto' : v + ' minutos'; }
 
   var $ = function (id) { return document.getElementById(id); };
-  var orig = {}, cur = {}, estado = {}, guardando = false, caraSel = 'Reposo';
+  var orig = {}, cur = {}, estado = {}, guardando = false, caraSel = '', verCara = '', verCaraT = null, tab = 'inicio';
+  // Lo que se puede pedir ahora mismo y, si no, por qué
+  function libre() { return !!estado.conectada && !estado.ocupada && estado.dormida !== true; }
+  function porQueNo() { return !estado.conectada ? 'Donna está sin conexión.' : estado.dormida === true ? 'Donna está dormida. Despiértala en Inicio.' : 'Donna está en una conversación. Espera a que acabe.'; }
 
   // ---------- Caras ----------
   var EXTRAS = { z: '#B9A7FF', ch: '#FFE04D', lag: '#4FB0FF', rub: '#FF6FA8', sud: '#C6F24E', enf: '#FF4B4B', ond: 'var(--cc)' };
@@ -486,18 +518,32 @@ body.error .app,body.error .pestanas{display:none}
     $('caras').innerHTML = CARAS.map(function (c) {
       return '<button type="button" class="cara' + (c.n === caraSel ? ' sel' : '') + '" data-n="' + c.n + '">' + svgCara(c.n) + '<span>' + c.n + '</span></button>';
     }).join('');
-    $('probarCaraTxt').textContent = 'Poner «' + caraSel + '» 5 segundos';
   }
   $('caras').addEventListener('click', function (e) {
     var b = e.target.closest('.cara'); if (!b) return;
-    caraSel = b.getAttribute('data-n'); pintarCaras();
+    caraSel = b.getAttribute('data-n');
+    [].forEach.call($('caras').children, function (x) { x.classList.toggle('sel', x === b); });
+    if (!libre()) { toast(porQueNo(), 'error'); return; }
+    verCara = caraSel; pintarHeroe(); clearTimeout(verCaraT); verCaraT = setTimeout(function () { verCara = ''; pintarHeroe(); }, 5000);
+    orden({ orden: 'probar_cara', cara: caraSel, segundos: 5 }, b, 'Enviada: «' + caraSel + '».');
   });
   function pintarHeroe() {
-    var on = !!estado.conectada;
-    var cara = on && estado.dormida !== true ? (estado.cara || 'Reposo') : 'Dormida';
-    $('pantalla').innerHTML = svgCara(cara, true);
+    var on = !!estado.conectada, dor = on && estado.dormida === true, ocu = on && !!estado.ocupada, jue = on && estado.juego;
+    var cara = verCara || (!on || dor ? 'Dormida' : (estado.cara || 'Reposo'));
+    if (cara !== pintarHeroe.ult) { $('pantalla').innerHTML = svgCara(cara, true); pintarHeroe.ult = cara; }
     $('heroe').classList.toggle('off-cara', !on);
-    $('heroePie').textContent = on && estado.dormida === true ? 'Dormida: toca «Despertar» para usarla' : on ? (estado.en_reposo ? 'Enseñando las fotos' : 'Cara: ' + cara) : 'Desconectada';
+    var t, p;
+    if (!on) { t = wifi.fase === 'cambiando' ? 'Cambiando de wifi' : 'Sin conexión'; p = wifi.fase === 'cambiando' ? 'Vuelve en unos segundos.' : 'Vista por última vez: ' + hace(estado.ultima) + '. Si está apagada, enciéndela con el botón PWR.'; }
+    else if (dor) { t = 'Dormida'; p = 'No escucha ni responde a los toques.'; }
+    else if (jue) { t = 'Jugando a ' + nombreJuego(jue); p = ''; }
+    else if (ocu) { t = 'En una conversación'; p = 'Los juegos y las caras esperan a que acabe.'; }
+    else if (estado.en_reposo) { t = 'Enseñando las fotos'; p = 'Di «Hey Donna» o pulsa su botón.'; }
+    else { t = 'Despierta'; p = 'Di «Hey Donna» o pulsa su botón.'; }
+    if (on && tempoFin() > Date.now()) p = 'Temporizador: ' + mmss((tempoFin() - Date.now()) / 1000);
+    $('heroeTitulo').textContent = t; $('heroePie').textContent = p;
+    $('despertar').classList.toggle('oculto', !dor);
+    $('salirInicio').classList.toggle('oculto', !jue);
+    $('teclas').classList.toggle('oculto', !on || dor);
   }
 
   // ---------- Estado ----------
@@ -512,29 +558,27 @@ body.error .app,body.error .pestanas{display:none}
   function pintarEstado() {
     var on = !!estado.conectada;
     var ocupada = on && !!estado.ocupada, dormida = on && estado.dormida === true;
-    $('estado').className = 'pastilla ' + (dormida ? 'dor' : ocupada ? 'ocu' : on ? 'on' : 'off');
     var cambiando = wifi.fase === 'cambiando';
-    $('estadoTxt').textContent = dormida ? 'Dormida' : ocupada ? 'Ocupada' : on ? 'En línea' : (cambiando ? 'Cambiando de wifi' : 'Desconectada');
-    $('version').textContent = estado.version || '–';
-    $('versionTxt').textContent = estado.version ? 'Versión ' + estado.version : '–';
-    $('wifiTxt').textContent = estado.wifi ? estado.wifi + (estado.senal != null ? ' · señal ' + estado.senal + ' %' : '') : '–';
+    $('estado').className = 'pastilla ' + (dormida ? 'dor' : ocupada ? 'ocu' : on ? 'on' : 'off');
+    $('estadoTxt').textContent = dormida ? 'Dormida' : ocupada ? 'Ocupada' : on ? 'En línea' : (cambiando ? 'Cambiando de wifi' : 'Sin conexión');
+    $('versionTxt').textContent = estado.version ? 'Versión ' + estado.version : 'Versión –';
+    $('wifiTxt').textContent = estado.wifi ? (on ? 'Conectada a ' : 'Última red: ') + estado.wifi + (on && estado.senal != null ? ', señal ' + estado.senal + ' %' : '') : '–';
     $('ultima').textContent = hace(estado.ultima);
     var b = $('bateria');
-    if (estado.bateria != null) {
+    if (estado.bateria != null && on) {
       b.hidden = false;
       var n = Math.max(0, Math.min(100, estado.bateria));
       $('bateriaNivel').setAttribute('width', Math.max(1.5, 15 * n / 100));
       $('bateriaTxt').textContent = n + ' %';
       b.className = 'bateria' + (estado.cargando ? ' carga' : (n <= 15 ? ' baja' : ''));
     } else b.hidden = true;
-    ['probarCara', 'probarVolumen', 'verFotos', 'probarBorde', 'reiniciar', 'aReposo'].forEach(function (id) { $(id).disabled = !on; });
+    // Las placas con programa antiguo no saben dormir ni apagarse desde aquí
+    var soporta = typeof estado.dormida === 'boolean';
+    $('dormir').disabled = $('apagar').disabled = !on || !soporta;
+    $('volumen').disabled = !on && estado.volumen != null; $('aReposo').disabled = !on; $('reiniciar').disabled = !on; $('despertar').disabled = !on;
     pintarJuegos();
     pintarWifi();
-    $('avisoOff').classList.toggle('oculto', on);
-    $('avisoOff2').classList.toggle('oculto', on);
-    $('avisoOcupada').classList.toggle('oculto', !ocupada);
     pintarTempo();
-    pintarEnergia();
     pintarHeroe();
   }
 
@@ -547,17 +591,22 @@ body.error .app,body.error .pestanas{display:none}
       el.style.setProperty('--p', p + '%');
       $(DESLIZ[k] + 'Txt').textContent = CAMPOS[k].txt(cur[k]);
     });
-    [].forEach.call($('aro').children, function (b) { b.classList.toggle('sel', b.getAttribute('data-v') === cur.aro); });
+    [].forEach.call($('aro').children, function (b) { var s = b.getAttribute('data-v') === cur.aro; b.classList.toggle('sel', s); b.setAttribute('aria-pressed', s); });
+    var si = cur.aro !== 'sin'; if (si) ultimoAro = cur.aro;
+    $('aroSi').setAttribute('aria-checked', si); $('aroMas').classList.toggle('oculto', !si);
+    $('aroAyuda').textContent = si ? 'Se enciende en el borde mientras te escucha. El del temporizador va aparte.' : 'Sin aro, solo su cara te dice que está escuchando. El del temporizador seguirá saliendo.';
     pintarColores();
-    marcarCambios();
   }
+  var ultimoAro = 'suave';
   Object.keys(DESLIZ).forEach(function (k) {
-    $(DESLIZ[k]).addEventListener('input', function () { cur[k] = Number(this.value); pintarAjustes(); });
+    $(DESLIZ[k]).addEventListener('input', function () { cur[k] = Number(this.value); tocando = true; pintarAjustes(); });
+    $(DESLIZ[k]).addEventListener('change', function () { tocando = false; guardar(); });
   });
   $('aro').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    cur.aro = b.getAttribute('data-v'); pintarAjustes();
+    cur.aro = b.getAttribute('data-v'); pintarAjustes(); guardar();
   });
+  $('aroSi').onclick = function () { cur.aro = cur.aro === 'sin' ? ultimoAro : 'sin'; pintarAjustes(); guardar(); };
   // ---------- Colores ----------
   var PALETA = [['#62F4EE', 'Turquesa'], ['#5EE8B5', 'Menta'], ['#5AA9FF', 'Azul'], ['#B48CFF', 'Morado'], ['#FF7EC8', 'Rosa'], ['#FF8A70', 'Coral'], ['#FFC857', 'Ámbar'], ['#E8F0EC', 'Blanco']];
   function hex(v) { return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toUpperCase() : null; }
@@ -582,55 +631,72 @@ body.error .app,body.error .pestanas{display:none}
   ['coloresCara', 'coloresAro'].forEach(function (id) {
     $(id).addEventListener('click', function (e) {
       var b = e.target.closest('button.color'); if (!b) return;
-      cur[b.getAttribute('data-k')] = b.getAttribute('data-v'); pintarAjustes();
+      cur[b.getAttribute('data-k')] = b.getAttribute('data-v'); pintarAjustes(); guardar();
     });
     $(id).addEventListener('change', function (e) {
       if (e.target.type !== 'color') return;
-      cur[e.target.getAttribute('data-k')] = e.target.value.toUpperCase(); pintarAjustes();
+      cur[e.target.getAttribute('data-k')] = e.target.value.toUpperCase(); pintarAjustes(); guardar();
     });
   });
   function cambiados() { return Object.keys(CAMPOS).filter(function (k) { return cur[k] !== orig[k]; }); }
-  function marcarCambios() {
-    var c = cambiados();
-    [].forEach.call(document.querySelectorAll('.punto[data-k]'), function (p) {
-      p.classList.toggle('on', p.getAttribute('data-k').split(',').some(function (k) { return c.indexOf(k) >= 0; }));
-    });
-    ['donna', 'ajustes', 'probar', 'mas'].forEach(function (p) {
-      $('pp-' + p).classList.toggle('on', c.some(function (k) { return PESTANA[k] === p; }));
-    });
-    $('cuantos').textContent = c.length === 1 ? '1 cambio sin guardar' : c.length + ' cambios sin guardar';
-    $('guardarBarra').classList.toggle('ver', c.length > 0);
-    $('toast').classList.toggle('alto', c.length > 0);
-  }
-  $('descartar').onclick = function () { cur = Object.assign({}, orig); pintarAjustes(); };
-  $('guardar').onclick = function () {
-    if (guardando) return;
+  // Cada cambio se guarda solo, medio segundo después del último toque. Si falla, vuelve al valor de antes.
+  var tocando = false, guardarT = null;
+  function guardar() { clearTimeout(guardarT); guardarT = setTimeout(enviarCambios, 500); }
+  function enviarCambios() {
+    if (guardando || tocando) return guardar();
     var c = cambiados(), datos = {};
+    if (!c.length) return;
     c.forEach(function (k) { datos[k] = cur[k]; });
-    guardando = true; this.disabled = true;
-    this.innerHTML = '<i class="rueda"></i>Guardando';
-    var btn = this;
-    llamar('donna-panel-update', { ajustes: datos })
+    guardando = true;
+    // Si la placa cuenta su volumen real (también cambia con el dedo), el volumen va como orden y no como ajuste guardado
+    var directo = datos.volumen != null && estado.volumen != null, resto = Object.assign({}, datos), envios = [];
+    if (directo) { delete resto.volumen; envios.push(llamar('donna-panel-orden', { orden: 'volumen', volumen: datos.volumen })); }
+    if (Object.keys(resto).length) envios.push(llamar('donna-panel-update', { ajustes: resto }));
+    Promise.all(envios)
       .then(function () {
-        orig = Object.assign({}, cur);
-        toast(estado.conectada ? 'Hecho. Donna ya lo tiene.' : 'Guardado. Donna lo recibirá cuando vuelva.', 'ok');
+        if (directo) estado.volumen = datos.volumen;
+        Object.assign(orig, datos);
+        toast(estado.conectada ? 'Guardado.' : 'Guardado. Donna lo recibirá cuando vuelva.', 'ok');
       })
-      .catch(function () { toast('No se ha podido guardar. Inténtalo otra vez.', 'error'); })
-      .then(function () { guardando = false; btn.disabled = false; btn.textContent = 'Guardar'; marcarCambios(); });
-  };
+      .catch(function () {
+        c.forEach(function (k) { if (cur[k] === datos[k]) cur[k] = orig[k]; });
+        pintarAjustes(); toast('No se ha guardado: he dejado el valor de antes. Inténtalo otra vez.', 'error');
+      })
+      .then(function () { guardando = false; if (cambiados().length) guardar(); });
+  }
 
   // ---------- Órdenes al momento ----------
-  function orden(datos, btn, okTxt) {
+  // Con «listo», no se da por hecho hasta que Donna lo confirma en su estado
+  function orden(datos, btn, okTxt, listo) {
     btn.disabled = true;
+    if (listo) toast('Esperando a Donna…', 'espera');
     llamar('donna-panel-orden', datos)
-      .then(function () { toast(okTxt, 'ok'); })
+      .then(function () { return listo ? confirmar(listo) : true; })
+      .then(function (ok) { if (ok) toast(okTxt, 'ok'); else toast('Donna no lo ha confirmado. Mira si te ha hecho caso y, si no, repite.', 'error'); })
       .catch(function () { toast('No se ha podido enviar. Inténtalo otra vez.', 'error'); })
-      .then(function () { btn.disabled = !estado.conectada; });
+      .then(function () { btn.disabled = false; pintarEstado(); });
   }
-  $('probarCara').onclick = function () { orden({ orden: 'probar_cara', cara: caraSel, segundos: 5 }, this, 'Mira a Donna: «' + caraSel + '» 5 segundos.'); };
-  $('probarVolumen').onclick = function () { orden({ orden: 'probar_volumen', volumen: cur.volumen }, this, 'Escucha a Donna.'); };
-  $('verFotos').onclick = function () { orden({ orden: 'ver_fotos' }, this, 'Donna enseña las fotos.'); };
-  $('probarBorde').onclick = function () { orden({ orden: 'probar_aro', aro: cur.aro, color_aro: colorAro() }, this, 'Mira el aro de Donna.'); };
+  function confirmar(listo) {
+    var t0 = Date.now();
+    return new Promise(function (fin) {
+      (function vuelta() {
+        leer().then(function (d) { aplicar(d, false); if (listo(estado)) fin(true); else otra(); }).catch(otra);
+        function otra() { if (Date.now() - t0 > 10000) fin(false); else setTimeout(vuelta, 1200); }
+      })();
+    });
+  }
+  // Hoja de confirmación para lo que te deja sin Donna un rato
+  var hojaFn = null, hojaDe = null;
+  function hoja(t, x, si, fn) { hojaDe = document.activeElement; $('hojaTitulo').textContent = t; $('hojaTexto').textContent = x; $('hojaSi').textContent = si; hojaFn = fn; $('fondoHoja').classList.remove('oculto'); $('hojaNo').focus(); }
+  function cerrarHoja() { $('fondoHoja').classList.add('oculto'); hojaFn = null; if (hojaDe) hojaDe.focus(); }
+  $('hojaNo').onclick = cerrarHoja;
+  $('hojaSi').onclick = function () { var f = hojaFn; cerrarHoja(); if (f) f(); };
+  $('fondoHoja').onclick = function (e) { if (e.target === this) cerrarHoja(); };
+  document.addEventListener('keydown', function (e) {
+    if ($('fondoHoja').classList.contains('oculto')) return;
+    if (e.key === 'Escape') cerrarHoja();
+    if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('hojaNo') ? $('hojaSi') : $('hojaNo')).focus(); }
+  });
   // ---------- Juegos ----------
   var JUEGOS = [
     ['dado', 'Dado', 'i-dado', null], ['moneda', 'Moneda', 'i-moneda', null],
@@ -647,23 +713,28 @@ body.error .app,body.error .pestanas{display:none}
     $('juegoAhoraTxt').textContent = ahora ? 'Jugando a ' + nombreJuego(ahora) : '';
     $('juegoUltimo').classList.toggle('oculto', !ult || !!ahora);
     $('juegoUltimo').textContent = ult ? 'Última partida: ' + ult : '';
-    var rec = (estado && estado.records) || {}, on = !!(estado && estado.conectada) && !estado.ocupada;
-    $('juegos').innerHTML = JUEGOS.map(function (j) {
+    var rec = (estado && estado.records) || {}, on = libre();
+    $('notaJuegos').classList.toggle('oculto', on || !!ahora); $('notaJuegos').classList.toggle('mal', !estado.conectada); $('notaJuegosTxt').textContent = on ? '' : porQueNo();
+    var htmlJ = JUEGOS.map(function (j) {
       var r = rec[j[0]], sub = j[3] ? (r != null && r !== '' && isFinite(r) ? 'Récord: ' + j[3](Number(r)) : 'Sin récord') : 'Al azar';
       return '<button type="button" class="juego" data-j="' + j[0] + '"' + (on ? '' : ' disabled') + '><svg aria-hidden="true"><use href="#' + j[2] + '"/></svg><span>' + j[1] + '<small>' + sub + '</small></span></button>';
     }).join('');
+    if (htmlJ !== pintarJuegos.ult) { $('juegos').innerHTML = htmlJ; pintarJuegos.ult = htmlJ; }
   }
   $('juegos').addEventListener('click', function (e) {
     var b = e.target.closest('.juego'); if (!b || b.disabled) return;
     var j = JUEGOS.filter(function (x) { return x[0] === b.getAttribute('data-j'); })[0];
-    orden({ orden: 'juego', juego: j[0] }, b, '¡A jugar a ' + j[1].toLowerCase() + '! Mira a Donna.');
+    orden({ orden: 'juego', juego: j[0] }, b, 'Enviado: ' + j[1] + '. Mira a Donna.');
   });
-  $('salirJuego').onclick = function () { orden({ orden: 'juego', juego: 'salir' }, this, 'Donna sale del juego.'); };
-  $('aReposo').onclick = function () { orden({ orden: 'reposo' }, this, 'Donna se va a reposo.'); };
+  $('salirJuego').onclick = $('salirInicio').onclick = function () { orden({ orden: 'juego', juego: 'salir' }, this, 'Enviado: salir del juego.'); };
+  $('aReposo').onclick = function () { orden({ orden: 'reposo' }, this, 'Enviado: Donna pone las fotos.'); };
   // ---------- Temporizador ----------
   // La placa cuenta el tiempo; el panel solo hace la cuenta atrás con lo último que dijo (restante + hora en que lo dijo)
-  var RAPIDOS = [1, 3, 5, 10, 15];
-  $('tempoRapidos').innerHTML = RAPIDOS.map(function (m) { return '<button type="button" data-m="' + m + '">' + m + ' min</button>'; }).join('');
+  var RAPIDOS = [1, 3, 5, 10];
+  $('tempoRapidos').innerHTML = RAPIDOS.map(function (m) { return '<button type="button" data-m="' + m + '">' + m + ' min</button>'; }).join('') + '<button type="button" id="tempoOtroBtn" aria-expanded="false">Otro</button>';
+  var otroMin = 25;
+  $('tempoOtroBtn').onclick = function () { var v = $('tempoOtro').classList.toggle('oculto'); this.setAttribute('aria-expanded', !v); };
+  $('tempoOtro').addEventListener('click', function (e) { var s = e.target.getAttribute('data-s'); if (!s) return; otroMin = Math.max(1, Math.min(180, otroMin + Number(s))); $('tempoMin').textContent = otroMin + ' min'; });
   function mmss(seg) { seg = Math.max(0, Math.round(seg)); var h = Math.floor(seg / 3600), m = Math.floor(seg % 3600 / 60), s = seg % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s; }
   function durTxt(seg) { var m = Math.round(seg / 60); return seg < 60 ? seg + ' segundos' : m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min'; }
   function tempoFin() {
@@ -682,21 +753,21 @@ body.error .app,body.error .pestanas{display:none}
     if (activo) {
       $('tempoQueda').textContent = mmss(queda);
       $('tempoDe').textContent = total ? 'de ' + durTxt(total) : '';
-      $('tempoBarra').style.width = (total ? Math.max(0, Math.min(100, queda / total * 100)) : 0) + '%';
     }
+    // Mismas 60 marcas que se ven en Donna: ámbar, y coral en el último 10 %
+    var quedan = activo && total ? Math.ceil(queda / total * 60) : 0, fin10 = total && queda / total <= 0.1, h = '';
+    if (activo) for (var i = 0; i < 60; i++) h += '<path d="M100 1v8" transform="rotate(' + i * 6 + ' 100 100)" stroke="' + (i < quedan ? (fin10 ? '#FF7A59' : '#FFB347') : '#2A2418') + '" stroke-width="3" stroke-linecap="round"/>';
+    if (h !== pintarTempo.ult) { $('marcas').innerHTML = h; pintarTempo.ult = h; }
+    if (activo || pintarTempo.antes) pintarHeroe();
+    pintarTempo.antes = activo;
   }
   setInterval(function () { if (!document.hidden) pintarTempo(); }, 1000);
   function ponerTempo(seg, btn) {
-    orden({ orden: 'temporizador', segundos: seg }, btn, 'Temporizador de ' + durTxt(seg) + ' en marcha.');
-    setTimeout(refrescar, 2500);
+    orden({ orden: 'temporizador', segundos: seg }, btn, 'Temporizador de ' + durTxt(seg) + ' en marcha.', function (e) { return Number(e.temporizador_total) === seg && tempoFin() > Date.now(); });
   }
-  $('tempoRapidos').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) ponerTempo(Number(b.getAttribute('data-m')) * 60, b); });
-  $('tempoPoner').onclick = function () {
-    var m = Math.round(Number($('tempoMin').value));
-    if (!(m >= 1 && m <= 180)) { toast('Pon entre 1 y 180 minutos (3 horas como máximo).', 'error'); return; }
-    ponerTempo(m * 60, this);
-  };
-  $('tempoCancelar').onclick = function () { orden({ orden: 'temporizador_cancelar' }, this, 'Temporizador cancelado.'); setTimeout(refrescar, 2500); };
+  $('tempoRapidos').addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (b && !b.disabled) ponerTempo(Number(b.getAttribute('data-m')) * 60, b); });
+  $('tempoPoner').onclick = function () { ponerTempo(otroMin * 60, this); };
+  $('tempoCancelar').onclick = function () { orden({ orden: 'temporizador_cancelar' }, this, 'Temporizador cancelado.', function () { return !tempoFin(); }); };
   function refrescar() { leer().then(function (d) { aplicar(d, false); }).catch(function () {}); }
   // ---------- Cambiar de wifi ----------
   var wifi = { fase: '', red: null, lista: null, timer: null };
@@ -786,37 +857,15 @@ body.error .app,body.error .pestanas{display:none}
     }).catch(function () { wifi.fase = ''; pintarWifi(); pintarEstado(); wifiMsg(''); toast('No se ha podido enviar. Inténtalo otra vez.', 'error'); });
   };
   // ---------- Dormir / despertar / apagar ----------
-  // Solo aparece cuando la placa ya informa de «dormida» (programa nuevo grabado)
-  function pintarEnergia() {
-    var soporta = typeof estado.dormida === 'boolean', on = !!estado.conectada;
-    $('energia').classList.toggle('oculto', !soporta);
-    $('dormir').disabled = !on; $('apagar').disabled = !on;
-    $('dormirTxt').textContent = estado.dormida ? 'Despertar a Donna' : 'Dormir (modo bolsillo)';
-  }
-  $('dormir').onclick = function () {
-    var desp = !!estado.dormida;
-    orden({ orden: desp ? 'despertar' : 'dormir' }, this, desp ? 'Donna se despierta.' : 'Donna se duerme. La despiertas desde aquí.');
-    setTimeout(refrescar, 2500);
-  };
-  var apagarArmado = null;
+  $('dormir').onclick = function () { orden({ orden: 'dormir' }, this, 'Donna está dormida.', function (e) { return e.dormida === true; }); };
+  $('despertar').onclick = function () { orden({ orden: 'despertar' }, this, 'Donna está despierta.', function (e) { return e.dormida === false; }); };
   $('apagar').onclick = function () {
-    if (!apagarArmado) {
-      $('apagarTxt').textContent = 'Toca otra vez para apagar';
-      apagarArmado = setTimeout(function () { apagarArmado = null; $('apagarTxt').textContent = 'Apagar Donna'; }, 4000);
-      return;
-    }
-    clearTimeout(apagarArmado); apagarArmado = null; $('apagarTxt').textContent = 'Apagar Donna';
-    orden({ orden: 'apagar' }, this, 'Donna se apaga. Para encenderla, pulsa el botón PWR de la placa.');
+    var b = this;
+    hoja('¿Apagar a Donna?', 'Desde el móvil no se puede volver a encender: tendrás que pulsar su botón PWR. Para llevarla en el bolsillo, mejor «Dormir».', 'Apagar', function () { orden({ orden: 'apagar' }, b, 'Enviado: Donna se apaga.'); });
   };
-  var reiniciarArmado = null;
   $('reiniciar').onclick = function () {
-    if (!reiniciarArmado) {
-      $('reiniciarTxt').textContent = 'Toca otra vez para reiniciar';
-      reiniciarArmado = setTimeout(function () { reiniciarArmado = null; $('reiniciarTxt').textContent = 'Reiniciar Donna'; }, 4000);
-      return;
-    }
-    clearTimeout(reiniciarArmado); reiniciarArmado = null; $('reiniciarTxt').textContent = 'Reiniciar Donna';
-    orden({ orden: 'reiniciar' }, this, 'Reiniciando. Vuelve en unos 20 segundos.');
+    var b = this;
+    hoja('¿Reiniciar a Donna?', 'Tarda unos 20 segundos en volver. Si está hablando o jugando, se corta.', 'Reiniciar', function () { orden({ orden: 'reiniciar' }, b, 'Enviado: Donna se reinicia.'); });
   };
 
   // ---------- Conexión con n8n ----------
@@ -824,11 +873,16 @@ body.error .app,body.error .pestanas{display:none}
     if (DEMO) {
       if (ruta === 'donna-panel-update') Object.assign(DEMO_DATOS.ajustes, datos.ajustes);
       var ahora = function () { return new Date().toISOString(); }, E = DEMO_DATOS.estado;
+      if (datos.orden === 'juego') E.juego = datos.juego === 'salir' ? '' : datos.juego;
+      if (datos.orden === 'volumen') E.volumen = datos.volumen;
+      if (datos.orden === 'reposo') E.en_reposo = true;
+      if (datos.orden === 'apagar' || datos.orden === 'reiniciar') E.conectada = false;
+      if (datos.orden === 'reiniciar') setTimeout(function () { E.conectada = true; refrescar(); }, 6000);
       if (datos.orden === 'dormir') E.dormida = true;
       if (datos.orden === 'despertar') E.dormida = false;
       if (datos.orden === 'temporizador') { E.temporizador_total = datos.segundos; E.temporizador_restante = datos.segundos; E.temporizador_hora = ahora(); }
       if (datos.orden === 'temporizador_cancelar') { E.temporizador_restante = 0; E.temporizador_hora = ahora(); }
-      if (ruta === 'donna-panel-orden' && datos.orden === 'buscar_redes') setTimeout(function () { E.redes_hora = ahora(); E.redes = [{ ssid: 'MiFibra-938E', senal: -48, abierta: false }, { ssid: 'Casa de Pepe', senal: -61, abierta: false }, { ssid: 'Un rabo pa ti', senal: -52, abierta: false }, { ssid: 'Bar Manolo <gratis>', senal: -80, abierta: true }, { ssid: 'vodafone4A21', senal: -71, abierta: false }]; }, 2000);
+      if (ruta === 'donna-panel-orden' && datos.orden === 'buscar_redes') setTimeout(function () { E.redes_hora = ahora(); E.redes = [{ ssid: 'Wifi de casa', senal: -48, abierta: false }, { ssid: 'Casa de un amigo', senal: -61, abierta: false }, { ssid: 'Mi móvil', senal: -52, abierta: false }, { ssid: 'Bar Manolo <gratis>', senal: -80, abierta: true }, { ssid: 'vodafone4A21', senal: -71, abierta: false }]; }, 2000);
       if (ruta === 'donna-panel-wifi') setTimeout(function () { E.wifi_resultado_hora = ahora(); E.wifi_ssid = datos.ssid; E.wifi_resultado = datos.clave === 'malamala' ? 'clave_incorrecta' : 'conectada'; if (E.wifi_resultado === 'conectada') E.wifi = datos.ssid; }, 5000);
       return new Promise(function (ok) { setTimeout(function () { ok({ ok: true }); }, 600); });
     }
@@ -841,7 +895,7 @@ body.error .app,body.error .pestanas{display:none}
   }
   var DEMO_DATOS = {
     ajustes: { volumen: 70, brillo: 80, aro: 'suave', color_cara: '#62F4EE', color_aro: 'cara', reposo_min: 2, fotos_cada_min: 5, fotos_brillo: 20, bat_pantalla_min: 1, bat_apagar_min: 5 },
-    estado: { conectada: true, dormida: false, cara: 'Reposo', records: { reflejos: 312, simon: 7, parejas: 18 }, juego: '', ultimo_resultado: 'Simón dice: 7 rondas', bateria: 86, cargando: true, version: '10', wifi: 'MiFibra-938E', senal: 72, ultima: new Date().toISOString() }
+    estado: { conectada: true, dormida: false, cara: 'Reposo', records: { reflejos: 312, simon: 7, parejas: 18 }, juego: '', ultimo_resultado: 'Simón dice: 7 rondas', volumen: 70, bateria: 86, cargando: false, en_reposo: false, version: '22', wifi: 'Wifi de casa', senal: 72, ultima: new Date().toISOString() }
   };
   function leer() {
     if (DEMO) return new Promise(function (ok) { setTimeout(function () { ok(JSON.parse(JSON.stringify(DEMO_DATOS))); }, 500); });
@@ -853,14 +907,14 @@ body.error .app,body.error .pestanas{display:none}
     var a = d.ajustes || {};
     var nuevo = {};
     Object.keys(CAMPOS).forEach(function (k) { nuevo[k] = a[k] != null ? a[k] : CAMPOS[k].def; });
-    if (inicial || cambiados().length === 0) { orig = nuevo; cur = Object.assign({}, nuevo); pintarAjustes(); }
-    else orig = nuevo;
+    if (estado.volumen != null) nuevo.volumen = Math.max(10, estado.volumen);
+    if (inicial || (cambiados().length === 0 && !tocando && !guardando)) { orig = nuevo; cur = Object.assign({}, nuevo); pintarAjustes(); }
     pintarEstado();
   }
   function cargar() {
     if (!token && !DEMO) { fallo('Falta la llave', 'Abre el panel con la dirección que lleva #token= al final (la misma llave que el de Fermín).'); $('reintentar').classList.add('oculto'); return; }
     document.body.className = 'cargando';
-    $('pantalla').innerHTML = svgCara('Pensando', true);
+    $('pantalla').innerHTML = svgCara('Pensando', true); pintarHeroe.ult = '';
     leer().then(function (d) { document.body.className = ''; aplicar(d, true); })
       .catch(function (e) {
         var m = String(e && e.message);
@@ -882,7 +936,8 @@ body.error .app,body.error .pestanas{display:none}
   // ---------- Pestañas y aviso ----------
   [].forEach.call(document.querySelectorAll('.pestana'), function (b) {
     b.onclick = function () {
-      var p = b.getAttribute('data-p');
+      var p = tab = b.getAttribute('data-p');
+      $('heroe').classList.toggle('chico', p === 'aspecto'); $('heroe').classList.toggle('fuera', p === 'juegos' || p === 'ajustes');
       [].forEach.call(document.querySelectorAll('.pestana'), function (x) { x.classList.toggle('sel', x === b); });
       [].forEach.call(document.querySelectorAll('.panel'), function (x) { x.classList.toggle('ver', x.id === 'p-' + p); });
       window.scrollTo(0, 0);
@@ -891,16 +946,24 @@ body.error .app,body.error .pestanas{display:none}
   var tt = null;
   function toast(txt, tipo) {
     var t = $('toast');
-    t.className = 'toast ver ' + tipo + ($('guardarBarra').classList.contains('ver') ? ' alto' : '');
-    t.querySelector('use').setAttribute('href', tipo === 'error' ? '#i-alerta' : '#i-ok');
+    t.className = 'toast ver ' + tipo;
+    t.querySelector('use').setAttribute('href', tipo === 'error' ? '#i-alerta' : tipo === 'espera' ? '#i-reloj' : '#i-ok');
     $('toastTxt').textContent = txt;
     $('toastX').classList.toggle('oculto', tipo !== 'error');
     clearTimeout(tt);
-    if (tipo !== 'error') tt = setTimeout(function () { t.classList.remove('ver'); }, 3000);
+    if (tipo === 'ok') tt = setTimeout(function () { t.classList.remove('ver'); }, 3000);
   }
   $('toastX').onclick = function () { $('toast').classList.remove('ver'); };
 
   $('demo').classList.toggle('oculto', !DEMO);
+  $('demoEstado').onchange = function () {
+    var v = this.value, E = DEMO_DATOS.estado;
+    E.conectada = v !== 'fuera'; E.ocupada = v === 'ocupada'; E.dormida = v === 'dormida'; E.juego = v === 'juego' ? 'simon' : ''; E.en_reposo = false;
+    E.cara = v === 'ocupada' ? 'Hablando' : 'Reposo';
+    E.ultima = new Date(Date.now() - (v === 'fuera' ? 25 * 60000 : 0)).toISOString();
+    E.temporizador_total = v === 'tempo' ? 600 : 0; E.temporizador_restante = v === 'tempo' ? 402 : 0; E.temporizador_hora = new Date().toISOString();
+    refrescar();
+  };
   pintarCaras();
   cargar();
 })();
