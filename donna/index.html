@@ -343,7 +343,7 @@ body.error .app,body.error .pestanas{display:none}
       </div>
       <div id="tempoNuevo">
         <div class="tempoRapidos" id="tempoRapidos"></div>
-        <div class="tempoOtro"><label class="etq" for="tempoMin">Otro (minutos)</label><input type="number" id="tempoMin" min="1" max="1440" step="1" inputmode="numeric" placeholder="25"><button type="button" class="accion" id="tempoPoner">Poner</button></div>
+        <div class="tempoOtro"><label class="etq" for="tempoMin">Otro (minutos)</label><input type="number" id="tempoMin" min="1" max="180" step="1" inputmode="numeric" placeholder="25"><button type="button" class="accion" id="tempoPoner">Poner</button></div>
       </div>
     </section>
     <section class="tarjeta">
@@ -681,7 +681,7 @@ body.error .app,body.error .pestanas{display:none}
   $('tempoRapidos').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) ponerTempo(Number(b.getAttribute('data-m')) * 60, b); });
   $('tempoPoner').onclick = function () {
     var m = Math.round(Number($('tempoMin').value));
-    if (!(m >= 1 && m <= 1440)) { toast('Pon entre 1 y 1440 minutos.', 'error'); return; }
+    if (!(m >= 1 && m <= 180)) { toast('Pon entre 1 y 180 minutos (3 horas como máximo).', 'error'); return; }
     ponerTempo(m * 60, this);
   };
   $('tempoCancelar').onclick = function () { orden({ orden: 'temporizador_cancelar' }, this, 'Temporizador cancelado.'); setTimeout(refrescar, 2500); };
